@@ -9,8 +9,8 @@
 // manual modifications will be lost.
 // ************************************************************************ //
 
-// $Rev: 87174 $
-// File generated on 2026/9/11 ¤U¤È 06:09:28 from Type Library described below.
+// $Rev: 122765 $
+// File generated on 2026/11/23 ¤U¤È 05:55:45 from Type Library described below.
 
 // ************************************************************************  //
 // Type Lib: C:\src\Speedy\SpeedySolution\Simulator\COM\SpeedyAPIXE7\SpeedyAPI (1)
@@ -25,7 +25,8 @@
 #ifndef   SpeedyAPI_TLBH
 #define   SpeedyAPI_TLBH
 
-#pragma option push -b -a4 -w-inl -w-8118
+#pragma option push -b -w-inl -w-8118
+#pragma pack(push, 4)
 
 #if !defined(__UTILCLS_H)
 #include <utilcls.h>
@@ -3114,6 +3115,8 @@ public:
   virtual HRESULT STDMETHODCALLTYPE CreateUniFSCAObject(void) = 0; // [247]
   virtual HRESULT STDMETHODCALLTYPE CreateMLTWCAObject(void) = 0; // [248]
   virtual HRESULT STDMETHODCALLTYPE CreateTSCGCCAObject(void) = 0; // [249]
+  virtual HRESULT STDMETHODCALLTYPE get_IsCAObjectExist(VARIANT_BOOL* Value/*[out,retval]*/) = 0; // [250]
+  virtual HRESULT STDMETHODCALLTYPE get_IsCAObjectWorking(VARIANT_BOOL* Value/*[out,retval]*/) = 0; // [251]
 
 #if !defined(__TLB_NO_INTERFACE_WRAPPERS)
 
@@ -3273,6 +3276,20 @@ public:
     return Result;
   }
 
+  VARIANT_BOOL __fastcall get_IsCAObjectExist(void)
+  {
+    VARIANT_BOOL Value;
+    OLECHECK(this->get_IsCAObjectExist((VARIANT_BOOL*)&Value));
+    return Value;
+  }
+
+  VARIANT_BOOL __fastcall get_IsCAObjectWorking(void)
+  {
+    VARIANT_BOOL Value;
+    OLECHECK(this->get_IsCAObjectWorking((VARIANT_BOOL*)&Value));
+    return Value;
+  }
+
 
   __property   BSTR            ClearMemberID = {read = get_ClearMemberID, write = set_ClearMemberID};
   __property   VARIANT_BOOL    IsAdministrator = {read = get_IsAdministrator};
@@ -3292,6 +3309,8 @@ public:
   __property   BSTR            CADLLFileName = {read = get_CADLLFileName, write = set_CADLLFileName};
   __property   BSTR            CACommonName = {read = get_CACommonName, write = set_CACommonName};
   __property   BSTR            LocalIP = {read = get_LocalIP};
+  __property   VARIANT_BOOL    IsCAObjectExist = {read = get_IsCAObjectExist};
+  __property   VARIANT_BOOL    IsCAObjectWorking = {read = get_IsCAObjectWorking};
 
 #endif //   __TLB_NO_INTERFACE_WRAPPERS
 
@@ -3430,6 +3449,7 @@ public:
   virtual HRESULT STDMETHODCALLTYPE ToExpression(BSTR* triggeringCondition/*[out,retval]*/) = 0; // [218]
   virtual HRESULT STDMETHODCALLTYPE get_Instance(VARIANT* Value/*[out,retval]*/) = 0; // [219]
   virtual HRESULT STDMETHODCALLTYPE SetExecutionTime(unsigned hour/*[in]*/, unsigned minute/*[in]*/,
+                                                     unsigned second/*[in]*/,
                                                      VARIANT_BOOL* Value/*[out,retval]*/) = 0; // [220]
   virtual HRESULT STDMETHODCALLTYPE SetTriggerOption(unsigned opt_value/*[in]*/) = 0; // [221]
 
@@ -3576,10 +3596,11 @@ public:
     return Value;
   }
 
-  VARIANT_BOOL __fastcall SetExecutionTime(unsigned hour/*[in]*/, unsigned minute/*[in]*/)
+  VARIANT_BOOL __fastcall SetExecutionTime(unsigned hour/*[in]*/, unsigned minute/*[in]*/,
+                                           unsigned second/*[in]*/)
   {
     VARIANT_BOOL Value;
-    OLECHECK(this->SetExecutionTime(hour, minute, (VARIANT_BOOL*)&Value));
+    OLECHECK(this->SetExecutionTime(hour, minute, second, (VARIANT_BOOL*)&Value));
     return Value;
   }
 
@@ -3621,8 +3642,8 @@ public:
   virtual HRESULT STDMETHODCALLTYPE GetNID(__int64* NID/*[out,retval]*/) = 0; // [216]
   virtual HRESULT STDMETHODCALLTYPE GetLastErrorMsg(BSTR* Value/*[out,retval]*/) = 0; // [217]
   virtual HRESULT STDMETHODCALLTYPE SetTriggeredAction(Speedyapi_tlb::ICancelOrderMessage* to_cancel/*[in]*/,
-                                                                        Speedyapi_tlb::INewOrderMessage* to_add/*[in]*/,
-                                                                        VARIANT_BOOL* value/*[out,retval]*/) = 0; // [218]
+                                                       Speedyapi_tlb::INewOrderMessage* to_add/*[in]*/,
+                                                       VARIANT_BOOL* value/*[out,retval]*/) = 0; // [218]
 
 #if !defined(__TLB_NO_INTERFACE_WRAPPERS)
 
@@ -3683,7 +3704,7 @@ public:
   }
 
   VARIANT_BOOL __fastcall SetTriggeredAction(Speedyapi_tlb::ICancelOrderMessage* to_cancel/*[in]*/,
-                                                              Speedyapi_tlb::INewOrderMessage* to_add/*[in]*/)
+                                             Speedyapi_tlb::INewOrderMessage* to_add/*[in]*/)
   {
     VARIANT_BOOL value;
     OLECHECK(this->SetTriggeredAction(to_cancel, to_add, (VARIANT_BOOL*)&value));
@@ -6450,6 +6471,10 @@ public:
   HRESULT         __fastcall CreateUniFSCAObject(void);
   HRESULT         __fastcall CreateMLTWCAObject(void);
   HRESULT         __fastcall CreateTSCGCCAObject(void);
+  HRESULT         __fastcall get_IsCAObjectExist(VARIANT_BOOL* Value/*[out,retval]*/);
+  VARIANT_BOOL    __fastcall get_IsCAObjectExist(void);
+  HRESULT         __fastcall get_IsCAObjectWorking(VARIANT_BOOL* Value/*[out,retval]*/);
+  VARIANT_BOOL    __fastcall get_IsCAObjectWorking(void);
 
   __property   BSTR            ClearMemberID = {read = get_ClearMemberID, write = set_ClearMemberID};
   __property   VARIANT_BOOL    IsAdministrator = {read = get_IsAdministrator};
@@ -6469,6 +6494,8 @@ public:
   __property   BSTR            CADLLFileName = {read = get_CADLLFileName, write = set_CADLLFileName};
   __property   BSTR            CACommonName = {read = get_CACommonName, write = set_CACommonName};
   __property   BSTR            LocalIP = {read = get_LocalIP};
+  __property   VARIANT_BOOL    IsCAObjectExist = {read = get_IsCAObjectExist};
+  __property   VARIANT_BOOL    IsCAObjectWorking = {read = get_IsCAObjectWorking};
 };
 typedef TCOMIOrderConnectionT<IOrderConnection> TCOMIOrderConnection;
 
@@ -6637,6 +6664,10 @@ public:
   HRESULT         __fastcall CreateUniFSCAObject();
   HRESULT         __fastcall CreateMLTWCAObject();
   HRESULT         __fastcall CreateTSCGCCAObject();
+  HRESULT         __fastcall get_IsCAObjectExist(VARIANT_BOOL* Value/*[out,retval]*/);
+  VARIANT_BOOL    __fastcall get_IsCAObjectExist(void);
+  HRESULT         __fastcall get_IsCAObjectWorking(VARIANT_BOOL* Value/*[out,retval]*/);
+  VARIANT_BOOL    __fastcall get_IsCAObjectWorking(void);
 
   __property   BSTR            ClearMemberID = {read = get_ClearMemberID, write = set_ClearMemberID};
   __property   VARIANT_BOOL    IsAdministrator = {read = get_IsAdministrator};
@@ -6656,6 +6687,8 @@ public:
   __property   BSTR            CADLLFileName = {read = get_CADLLFileName, write = set_CADLLFileName};
   __property   BSTR            CACommonName = {read = get_CACommonName, write = set_CACommonName};
   __property   BSTR            LocalIP = {read = get_LocalIP};
+  __property   VARIANT_BOOL    IsCAObjectExist = {read = get_IsCAObjectExist};
+  __property   VARIANT_BOOL    IsCAObjectWorking = {read = get_IsCAObjectWorking};
 };
 typedef IOrderConnectionDispT<IOrderConnection> IOrderConnectionDisp;
 
@@ -6775,8 +6808,10 @@ public:
   HRESULT         __fastcall get_Instance(VARIANT* Value/*[out,retval]*/);
   VARIANT         __fastcall get_Instance(void);
   HRESULT         __fastcall SetExecutionTime(unsigned hour/*[in]*/, unsigned minute/*[in]*/,
+                                              unsigned second/*[in]*/,
                                               VARIANT_BOOL* Value/*[out,retval]*/);
-  VARIANT_BOOL    __fastcall SetExecutionTime(unsigned hour/*[in]*/, unsigned minute/*[in]*/);
+  VARIANT_BOOL    __fastcall SetExecutionTime(unsigned hour/*[in]*/, unsigned minute/*[in]*/,
+                                              unsigned second/*[in]*/);
   HRESULT         __fastcall SetTriggerOption(unsigned opt_value/*[in]*/);
 
 };
@@ -6899,8 +6934,10 @@ public:
   HRESULT         __fastcall get_Instance(VARIANT* Value/*[out,retval]*/);
   VARIANT         __fastcall get_Instance(void);
   HRESULT         __fastcall SetExecutionTime(unsigned hour/*[in]*/, unsigned minute/*[in]*/,
+                                              unsigned second/*[in]*/,
                                               VARIANT_BOOL* Value/*[out,retval]*/);
-  VARIANT_BOOL    __fastcall SetExecutionTime(unsigned hour/*[in]*/, unsigned minute/*[in]*/);
+  VARIANT_BOOL    __fastcall SetExecutionTime(unsigned hour/*[in]*/, unsigned minute/*[in]*/,
+                                              unsigned second/*[in]*/);
   HRESULT         __fastcall SetTriggerOption(unsigned opt_value/*[in]*/);
 
 };
@@ -6951,10 +6988,10 @@ public:
   HRESULT         __fastcall GetLastErrorMsg(BSTR* Value/*[out,retval]*/);
   BSTR            __fastcall GetLastErrorMsg(void);
   HRESULT         __fastcall SetTriggeredAction(Speedyapi_tlb::ICancelOrderMessage* to_cancel/*[in]*/,
-                                                                 Speedyapi_tlb::INewOrderMessage* to_add/*[in]*/,
-                                                                 VARIANT_BOOL* value/*[out,retval]*/);
+                                                Speedyapi_tlb::INewOrderMessage* to_add/*[in]*/,
+                                                VARIANT_BOOL* value/*[out,retval]*/);
   VARIANT_BOOL    __fastcall SetTriggeredAction(Speedyapi_tlb::ICancelOrderMessage* to_cancel/*[in]*/,
-                                                                 Speedyapi_tlb::INewOrderMessage* to_add/*[in]*/);
+                                                Speedyapi_tlb::INewOrderMessage* to_add/*[in]*/);
 
 };
 typedef TCOMITouchOrderCommandT<ITouchOrderCommand> TCOMITouchOrderCommand;
@@ -7033,11 +7070,11 @@ public:
   __int64         __fastcall GetNID(void);
   HRESULT         __fastcall GetLastErrorMsg(BSTR* Value/*[out,retval]*/);
   BSTR            __fastcall GetLastErrorMsg(void);
-  HRESULT         __fastcall SetTriggeredAction(Speedyapi_tlb::ICancelOrderMessage* to_cancel/*[in]*/,
-                                                                 Speedyapi_tlb::INewOrderMessage* to_add/*[in]*/,
-                                                                 VARIANT_BOOL* value/*[out,retval]*/);
+  HRESULT         __fastcall SetTriggeredAction(Speedyapi_tlb::ICancelOrderMessage* to_cancel/*[in]*/
+                                                , Speedyapi_tlb::INewOrderMessage* to_add/*[in]*/,
+                                                VARIANT_BOOL* value/*[out,retval]*/);
   VARIANT_BOOL    __fastcall SetTriggeredAction(Speedyapi_tlb::ICancelOrderMessage* to_cancel/*[in]*/,
-                                                                 Speedyapi_tlb::INewOrderMessage* to_add/*[in]*/);
+                                                Speedyapi_tlb::INewOrderMessage* to_add/*[in]*/);
 
 };
 typedef ITouchOrderCommandDispT<ITouchOrderCommand> ITouchOrderCommandDisp;
@@ -19068,6 +19105,34 @@ TCOMIOrderConnectionT<T>::CreateTSCGCCAObject(void)
   return (*this)->CreateTSCGCCAObject();
 }
 
+template <class T> HRESULT __fastcall
+TCOMIOrderConnectionT<T>::get_IsCAObjectExist(VARIANT_BOOL* Value/*[out,retval]*/)
+{
+  return (*this)->get_IsCAObjectExist(Value);
+}
+
+template <class T> VARIANT_BOOL __fastcall
+TCOMIOrderConnectionT<T>::get_IsCAObjectExist(void)
+{
+  VARIANT_BOOL Value;
+  OLECHECK(this->get_IsCAObjectExist((VARIANT_BOOL*)&Value));
+  return Value;
+}
+
+template <class T> HRESULT __fastcall
+TCOMIOrderConnectionT<T>::get_IsCAObjectWorking(VARIANT_BOOL* Value/*[out,retval]*/)
+{
+  return (*this)->get_IsCAObjectWorking(Value);
+}
+
+template <class T> VARIANT_BOOL __fastcall
+TCOMIOrderConnectionT<T>::get_IsCAObjectWorking(void)
+{
+  VARIANT_BOOL Value;
+  OLECHECK(this->get_IsCAObjectWorking((VARIANT_BOOL*)&Value));
+  return Value;
+}
+
 // *********************************************************************//
 // DispIntf:  IOrderConnection
 // Flags:     (4416) Dual OleAutomation Dispatchable
@@ -19942,6 +20007,38 @@ IOrderConnectionDispT<T>::CreateTSCGCCAObject()
   return OleFunction(_dispid);
 }
 
+template <class T> HRESULT __fastcall
+IOrderConnectionDispT<T>::get_IsCAObjectExist(VARIANT_BOOL* Value/*[out,retval]*/)
+{
+  _TDispID _dispid(*this, OLETEXT("IsCAObjectExist"), DISPID(250));
+  TAutoArgs<0> _args;
+  return OutRetValSetterPtr(Value /*[VT_BOOL:1]*/, _args, OlePropertyGet(_dispid, _args));
+}
+
+template <class T> VARIANT_BOOL __fastcall
+IOrderConnectionDispT<T>::get_IsCAObjectExist(void)
+{
+  VARIANT_BOOL Value;
+  this->get_IsCAObjectExist((VARIANT_BOOL*)&Value);
+  return Value;
+}
+
+template <class T> HRESULT __fastcall
+IOrderConnectionDispT<T>::get_IsCAObjectWorking(VARIANT_BOOL* Value/*[out,retval]*/)
+{
+  _TDispID _dispid(*this, OLETEXT("IsCAObjectWorking"), DISPID(251));
+  TAutoArgs<0> _args;
+  return OutRetValSetterPtr(Value /*[VT_BOOL:1]*/, _args, OlePropertyGet(_dispid, _args));
+}
+
+template <class T> VARIANT_BOOL __fastcall
+IOrderConnectionDispT<T>::get_IsCAObjectWorking(void)
+{
+  VARIANT_BOOL Value;
+  this->get_IsCAObjectWorking((VARIANT_BOOL*)&Value);
+  return Value;
+}
+
 // *********************************************************************//
 // DispIntf:  IOrderConnectionEvents
 // Flags:     (0)
@@ -20324,16 +20421,18 @@ TCOMITriggeringConditionT<T>::get_Instance(void)
 
 template <class T> HRESULT __fastcall
 TCOMITriggeringConditionT<T>::SetExecutionTime(unsigned hour/*[in]*/, unsigned minute/*[in]*/,
+                                               unsigned second/*[in]*/,
                                                VARIANT_BOOL* Value/*[out,retval]*/)
 {
-  return (*this)->SetExecutionTime(hour, minute, Value);
+  return (*this)->SetExecutionTime(hour, minute, second, Value);
 }
 
 template <class T> VARIANT_BOOL __fastcall
-TCOMITriggeringConditionT<T>::SetExecutionTime(unsigned hour/*[in]*/, unsigned minute/*[in]*/)
+TCOMITriggeringConditionT<T>::SetExecutionTime(unsigned hour/*[in]*/, unsigned minute/*[in]*/,
+                                               unsigned second/*[in]*/)
 {
   VARIANT_BOOL Value;
-  OLECHECK(this->SetExecutionTime(hour/*[in]*/, minute/*[in]*/, (VARIANT_BOOL*)&Value));
+  OLECHECK(this->SetExecutionTime(hour/*[in]*/, minute/*[in]*/, second/*[in]*/, (VARIANT_BOOL*)&Value));
   return Value;
 }
 
@@ -20712,20 +20811,23 @@ ITriggeringConditionDispT<T>::get_Instance(void)
 
 template <class T> HRESULT __fastcall
 ITriggeringConditionDispT<T>::SetExecutionTime(unsigned hour/*[in]*/, unsigned minute/*[in]*/,
+                                               unsigned second/*[in]*/,
                                                VARIANT_BOOL* Value/*[out,retval]*/)
 {
   _TDispID _dispid(*this, OLETEXT("SetExecutionTime"), DISPID(220));
-  TAutoArgs<2> _args;
+  TAutoArgs<3> _args;
   _args[1] = hour /*[VT_UINT:0]*/;
   _args[2] = minute /*[VT_UINT:0]*/;
+  _args[3] = second /*[VT_UINT:0]*/;
   return OutRetValSetterPtr(Value /*[VT_BOOL:1]*/, _args, OleFunction(_dispid, _args));
 }
 
 template <class T> VARIANT_BOOL __fastcall
-ITriggeringConditionDispT<T>::SetExecutionTime(unsigned hour/*[in]*/, unsigned minute/*[in]*/)
+ITriggeringConditionDispT<T>::SetExecutionTime(unsigned hour/*[in]*/, unsigned minute/*[in]*/,
+                                               unsigned second/*[in]*/)
 {
   VARIANT_BOOL Value;
-  this->SetExecutionTime(hour, minute, (VARIANT_BOOL*)&Value);
+  this->SetExecutionTime(hour, minute, second, (VARIANT_BOOL*)&Value);
   return Value;
 }
 
@@ -20916,15 +21018,15 @@ TCOMITouchOrderCommandT<T>::GetLastErrorMsg(void)
 
 template <class T> HRESULT __fastcall
 TCOMITouchOrderCommandT<T>::SetTriggeredAction(Speedyapi_tlb::ICancelOrderMessage* to_cancel/*[in]*/,
-                                                                Speedyapi_tlb::INewOrderMessage* to_add/*[in]*/,
-                                                                VARIANT_BOOL* value/*[out,retval]*/)
+                                               Speedyapi_tlb::INewOrderMessage* to_add/*[in]*/,
+                                               VARIANT_BOOL* value/*[out,retval]*/)
 {
   return (*this)->SetTriggeredAction(to_cancel, to_add, value);
 }
 
 template <class T> VARIANT_BOOL __fastcall
 TCOMITouchOrderCommandT<T>::SetTriggeredAction(Speedyapi_tlb::ICancelOrderMessage* to_cancel/*[in]*/,
-                                                                Speedyapi_tlb::INewOrderMessage* to_add/*[in]*/)
+                                               Speedyapi_tlb::INewOrderMessage* to_add/*[in]*/)
 {
   VARIANT_BOOL value;
   OLECHECK(this->SetTriggeredAction(to_cancel/*[in]*/, to_add/*[in]*/, (VARIANT_BOOL*)&value));
@@ -21158,9 +21260,9 @@ ITouchOrderCommandDispT<T>::GetLastErrorMsg(void)
 }
 
 template <class T> HRESULT __fastcall
-ITouchOrderCommandDispT<T>::SetTriggeredAction(Speedyapi_tlb::ICancelOrderMessage* to_cancel/*[in]*/,
-                                                                Speedyapi_tlb::INewOrderMessage* to_add/*[in]*/,
-                                                                VARIANT_BOOL* value/*[out,retval]*/)
+ITouchOrderCommandDispT<T>::SetTriggeredAction(Speedyapi_tlb::ICancelOrderMessage* to_cancel/*[in]*/
+                                               , Speedyapi_tlb::INewOrderMessage* to_add/*[in]*/,
+                                               VARIANT_BOOL* value/*[out,retval]*/)
 {
   _TDispID _dispid(*this, OLETEXT("SetTriggeredAction"), DISPID(218));
   TAutoArgs<2> _args;
@@ -21171,7 +21273,7 @@ ITouchOrderCommandDispT<T>::SetTriggeredAction(Speedyapi_tlb::ICancelOrderMessag
 
 template <class T> VARIANT_BOOL __fastcall
 ITouchOrderCommandDispT<T>::SetTriggeredAction(Speedyapi_tlb::ICancelOrderMessage* to_cancel/*[in]*/,
-                                                                Speedyapi_tlb::INewOrderMessage* to_add/*[in]*/)
+                                               Speedyapi_tlb::INewOrderMessage* to_add/*[in]*/)
 {
   VARIANT_BOOL value;
   this->SetTriggeredAction(to_cancel, to_add, (VARIANT_BOOL*)&value);
@@ -21616,6 +21718,7 @@ public:
 using  namespace Speedyapi_tlb;
 #endif
 
+#pragma pack(pop)
 #pragma option pop
 
 #endif // SpeedyAPI_TLBH

@@ -1,4 +1,5 @@
-#include <comdef.h>
+#include <windows.h>
+#include <oleauto.h>
 #include "ITWCAAPIImpl.h"
 
 static BSTR MultiBytesToBSTR(const char* mb_data)

@@ -62,9 +62,9 @@
 //---------------------------------------------------------------------------
 void HSufxStrcpyNoLineFeed( char* dest, const char* src, int dest_len )
 {
-	register int i;
-	register const char* PtrSrc  = src;
-	register char* PtrDest = dest;
+	int i;
+	const char* PtrSrc  = src;
+	char* PtrDest = dest;
 
 	for ( i = 0; i < dest_len; i++ )
 	{

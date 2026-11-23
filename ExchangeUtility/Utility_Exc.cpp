@@ -446,7 +446,7 @@ StringTokenizer::StringTokenizer( char* TokenString )
 //------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 StringTokenizer::~StringTokenizer()
 {
-    for( register int i = 0; i < FTokens->ItemCount(); i++ )
+    for( int i = 0; i < FTokens->ItemCount(); i++ )
          delete (UFC::AnsiString*) FTokens->GetItem( i );
     delete FTokens;
 }
@@ -488,7 +488,7 @@ ConfigReader::~ConfigReader()
 {
     if( FNames != NULL && FValues != NULL )
     {
-        for( register int i = 0; i < FNames->ItemCount(); i++ )
+        for( int i = 0; i < FNames->ItemCount(); i++ )
         {
              delete (UFC::AnsiString*) FNames->GetItem( i );
              delete (UFC::AnsiString*) FValues->GetItem( i );
@@ -514,7 +514,7 @@ UFC::AnsiString ConfigReader::GetValue( int Index )
 //------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 UFC::AnsiString ConfigReader::GetValueByName( UFC::AnsiString Name )
 {
-    for( register int i = 0; i < FNames->ItemCount(); i++ )
+    for( int i = 0; i < FNames->ItemCount(); i++ )
     {
         if( Name == *((UFC::AnsiString*)FNames->GetItem( i )) )
             return *((UFC::AnsiString*)FValues->GetItem( i ));

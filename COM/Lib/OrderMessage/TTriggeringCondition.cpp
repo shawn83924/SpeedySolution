@@ -649,12 +649,12 @@ SignalID TTriggeringCondition::Conjunction(SignalID* signal_id_list, unsigned in
     return signal_id;
 }
 
-bool TTriggeringCondition::SetExecutionTime(unsigned int hour, unsigned int minute)
+bool TTriggeringCondition::SetExecutionTime(unsigned int hour, unsigned int minute, unsigned int sec)
 {
     if (!CheckEditingMode())
         return false;
 
-    if (hour > 23 || minute > 59)
+    if (hour > 23 || minute > 59 || sec > 59)
     {
         lastErrMsg = "Invalid time value.";
         syntax_error = true;
@@ -664,6 +664,7 @@ bool TTriggeringCondition::SetExecutionTime(unsigned int hour, unsigned int minu
     exec_time.enabled = true;
     exec_time.hour = hour;
     exec_time.minute = minute;
+    exec_time.second = sec;
 
     return true;
 }
@@ -699,8 +700,8 @@ const char* TTriggeringCondition::ToExpression()
             if (logic_gates[i].output_to.empty()) // construct expression from root node
             {
                 expression = SignalIDToExpression(signal_id, true);
-                if (trigger_option)
-                    expression += ", ignore volume if traded through";
+                //if (trigger_option)
+                //    expression += ", ignore volume if traded through";
                 return expression.c_str();
             }
         }
@@ -708,7 +709,7 @@ const char* TTriggeringCondition::ToExpression()
     else if (exec_time.enabled)
     {
         char hhmm[64];
-        snprintf(hhmm, sizeof(hhmm), "%02d:%02d", exec_time.hour, exec_time.minute);
+        snprintf(hhmm, sizeof(hhmm), "%02d:%02d:%02d", exec_time.hour, exec_time.minute, exec_time.second);
         expression = std::string("${current_time}>=") + hhmm;
         return expression.c_str();
     }
@@ -835,7 +836,7 @@ std::string TTriggeringCondition::ToString()
     else
     {
         char hhmm[64];
-        snprintf(hhmm, sizeof(hhmm), "%02d:%02d", exec_time.hour, exec_time.minute);
+        snprintf(hhmm, sizeof(hhmm), "%02d:%02d:%02d", exec_time.hour, exec_time.minute, exec_time.second);
         ss << GROUP_SEPARATOR << GROUP_SEPARATOR /*";;"*/ << hhmm << GROUP_SEPARATOR;//";";
     }
 

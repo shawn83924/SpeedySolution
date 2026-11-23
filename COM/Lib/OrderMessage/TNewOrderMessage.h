@@ -39,6 +39,8 @@ private:
     UFC::AnsiString FStopOrderSetting;      // added by Kenny to support Strategy. 2026/01/02
     UFC::AnsiString FStopOrderError;      // added by Kenny to support Strategy. 2026/01/05
     BOOL            FToMarketOrderIfOpen; // added by Kenny to support Strategy. 2026/07/24
+    UFC::AnsiString FStopOrderUserData;   // added on 2026/11/19
+
 public:
     TNewOrderMessage( void );
     ~TNewOrderMessage(void);
@@ -97,13 +99,16 @@ public:
     UFCType::Int32                             GetAttributeCount() { return FOrderAttributes.ItemCount(); }
     BOOL                                       SetStopLoss(BOOL isTrailingStop, UFCType::Int32 ticks, const char* StopPrice, const char* OrderPrice);
     BOOL                                       SetTakeProfit(BOOL isTrailingStop, UFCType::Int32 ticks, const char* StopPriice, const char* OrderPrice);
+    BOOL                                       SetStopLossDirectOrderTicks(int ticks); // added on 2026/11/19
+    BOOL                                       SetStopLossDirecOrderPrice(const char* price); // added on 2026/11/19
     //BOOL                                       SetNewOrderIfMatch(const char* OrderPrice);
     void                                       ClearStopLoss()          { FStopLossSetting.SetLength(0); }   // added by Kenny to support Strategy. 2026/01/02
     void                                       ClearTakeProfit()        { FTakeProfitSetting.SetLength(0); } // added by Kenny to support Strategy. 2026/01/02
     //void                                       ClearNewOrderIfMatch()   { FDirectOrderStrategy.SetLength(0); }// added by Kenny to support Strategy. 2026/01/02
     const char*                                GetStopOrderSetting(); // added by Kenny to support Strategy. 2026/01/02
     const char*                                GetStopOrderError();   // added by Kenny to support Strategy. 2026/01/05
-    void                                       ToMarketOrderIfOpen(BOOL yes_no) { FToMarketOrderIfOpen = yes_no; } // added by Kenny to support Strateg. 2026/07/24
+    void                                       ToMarketOrderIfOpen(BOOL yes_no); // added by Kenny to support Strateg. 2026/07/24
+    void                                       SetStopOrderUserData(const char* user_defined);  // added on 2026/11/19
 };
 //--------------------------------------------------------------------------
 #endif

@@ -207,9 +207,9 @@ STDMETHODIMP TTriggeringConditionImpl::get_Instance(VARIANT* Value)
 }
 // ---------------------------------------------------------------------------
 STDMETHODIMP TTriggeringConditionImpl::SetExecutionTime(unsigned hour, unsigned minute,
-          VARIANT_BOOL* Value)
+          unsigned second, VARIANT_BOOL* Value)
 {
-	*Value = FCondition.SetExecutionTime(hour, minute);
+	*Value = FCondition.SetExecutionTime(hour, minute, second);
 	return S_OK;
 }
 // ---------------------------------------------------------------------------
