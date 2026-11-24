@@ -10,7 +10,7 @@
 // ************************************************************************ //
 
 // $Rev: 122765 $
-// File generated on 2026/11/23 ¤U¤È 05:55:45 from Type Library described below.
+// File generated on 2026/11/24 ¤U¤È 02:47:22 from Type Library described below.
 
 // ************************************************************************  //
 // Type Lib: C:\src\Speedy\SpeedySolution\Simulator\COM\SpeedyAPIXE7\SpeedyAPI (1)

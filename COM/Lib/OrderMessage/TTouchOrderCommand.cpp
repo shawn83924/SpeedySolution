@@ -8,6 +8,9 @@ static std::string priceNomalize(double price)
     if (price == 0.0)
         return "0";
 
+    ss.precision(5);
+    ss << std::fixed;
+
     if (price > 0)
         ss << price + 0.00001;
     else

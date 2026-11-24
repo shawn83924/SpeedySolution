@@ -10,7 +10,7 @@
 // ************************************************************************ //
 
 // $Rev: 122765 $
-// File generated on 2026/11/23 ¤U¤È 05:55:45 from Type Library described below.
+// File generated on 2026/11/24 ¤U¤È 02:47:22 from Type Library described below.
 
 // ************************************************************************  //
 // Type Lib: C:\src\Speedy\SpeedySolution\Simulator\COM\SpeedyAPIXE7\SpeedyAPI (1)
@@ -871,6 +871,9 @@ public:
                                                   BSTR OrderPrice/*[in]*/,
                                                   VARIANT_BOOL* Succeed/*[out,retval]*/) = 0; // [324]
   virtual HRESULT STDMETHODCALLTYPE ToMarketOrderIfOpen(VARIANT_BOOL yes_no/*[in]*/) = 0; // [325]
+  virtual HRESULT STDMETHODCALLTYPE SetStopOrderUserData(BSTR UserData/*[in]*/) = 0; // [330]
+  virtual HRESULT STDMETHODCALLTYPE SetStopLossDirectOrderTicks(long Ticks/*[in]*/,
+                                                                VARIANT_BOOL* Succeed/*[out,retval]*/) = 0; // [331]
 
 #if !defined(__TLB_NO_INTERFACE_WRAPPERS)
 
@@ -1125,6 +1128,13 @@ public:
   {
     VARIANT_BOOL Succeed;
     OLECHECK(this->SetTakeProfit(IsTrailingStop, Ticks, StopPrice, OrderPrice, (VARIANT_BOOL*)&Succeed));
+    return Succeed;
+  }
+
+  VARIANT_BOOL __fastcall SetStopLossDirectOrderTicks(long Ticks/*[in]*/)
+  {
+    VARIANT_BOOL Succeed;
+    OLECHECK(this->SetStopLossDirectOrderTicks(Ticks, (VARIANT_BOOL*)&Succeed));
     return Succeed;
   }
 
@@ -3999,6 +4009,10 @@ public:
   VARIANT_BOOL    __fastcall SetTakeProfit(VARIANT_BOOL IsTrailingStop/*[in]*/, long Ticks/*[in]*/,
                                            BSTR StopPrice/*[in]*/, BSTR OrderPrice/*[in]*/);
   HRESULT         __fastcall ToMarketOrderIfOpen(VARIANT_BOOL yes_no/*[in]*/);
+  HRESULT         __fastcall SetStopOrderUserData(BSTR UserData/*[in]*/);
+  HRESULT         __fastcall SetStopLossDirectOrderTicks(long Ticks/*[in]*/,
+                                                         VARIANT_BOOL* Succeed/*[out,retval]*/);
+  VARIANT_BOOL    __fastcall SetStopLossDirectOrderTicks(long Ticks/*[in]*/);
 
   __property   BSTR            MaturityMonthYear = {read = get_MaturityMonthYear, write = set_MaturityMonthYear};
   __property   Speedyapi_tlb::OrderTypeEnum OrderType = {read = get_OrderType, write = set_OrderType};
@@ -4194,6 +4208,10 @@ public:
   VARIANT_BOOL    __fastcall SetTakeProfit(VARIANT_BOOL IsTrailingStop/*[in]*/, long Ticks/*[in]*/,
                                            BSTR StopPrice/*[in]*/, BSTR OrderPrice/*[in]*/);
   HRESULT         __fastcall ToMarketOrderIfOpen(VARIANT_BOOL yes_no/*[in]*/);
+  HRESULT         __fastcall SetStopOrderUserData(BSTR UserData/*[in]*/);
+  HRESULT         __fastcall SetStopLossDirectOrderTicks(long Ticks/*[in]*/,
+                                                         VARIANT_BOOL* Succeed/*[out,retval]*/);
+  VARIANT_BOOL    __fastcall SetStopLossDirectOrderTicks(long Ticks/*[in]*/);
   HRESULT         __fastcall get_Instance(VARIANT* Value/*[out,retval]*/);
   VARIANT         __fastcall get_Instance(void);
   HRESULT         __fastcall get_Account(BSTR* Value/*[out,retval]*/);
@@ -8347,6 +8365,27 @@ TCOMINewOrderMessageT<T>::ToMarketOrderIfOpen(VARIANT_BOOL yes_no/*[in]*/)
   return (*this)->ToMarketOrderIfOpen(yes_no);
 }
 
+template <class T> HRESULT __fastcall
+TCOMINewOrderMessageT<T>::SetStopOrderUserData(BSTR UserData/*[in]*/)
+{
+  return (*this)->SetStopOrderUserData(UserData);
+}
+
+template <class T> HRESULT __fastcall
+TCOMINewOrderMessageT<T>::SetStopLossDirectOrderTicks(long Ticks/*[in]*/,
+                                                      VARIANT_BOOL* Succeed/*[out,retval]*/)
+{
+  return (*this)->SetStopLossDirectOrderTicks(Ticks, Succeed);
+}
+
+template <class T> VARIANT_BOOL __fastcall
+TCOMINewOrderMessageT<T>::SetStopLossDirectOrderTicks(long Ticks/*[in]*/)
+{
+  VARIANT_BOOL Succeed;
+  OLECHECK(this->SetStopLossDirectOrderTicks(Ticks/*[in]*/, (VARIANT_BOOL*)&Succeed));
+  return Succeed;
+}
+
 // *********************************************************************//
 // DispIntf:  INewOrderMessage
 // Flags:     (4416) Dual OleAutomation Dispatchable
@@ -9260,6 +9299,33 @@ INewOrderMessageDispT<T>::ToMarketOrderIfOpen(VARIANT_BOOL yes_no/*[in]*/)
   TAutoArgs<1> _args;
   _args[1] = yes_no /*[VT_BOOL:0]*/;
   return OleFunction(_dispid, _args);
+}
+
+template <class T> HRESULT __fastcall
+INewOrderMessageDispT<T>::SetStopOrderUserData(BSTR UserData/*[in]*/)
+{
+  _TDispID _dispid(*this, OLETEXT("SetStopOrderUserData"), DISPID(330));
+  TAutoArgs<1> _args;
+  _args[1] = UserData /*[VT_BSTR:0]*/;
+  return OleFunction(_dispid, _args);
+}
+
+template <class T> HRESULT __fastcall
+INewOrderMessageDispT<T>::SetStopLossDirectOrderTicks(long Ticks/*[in]*/,
+                                                      VARIANT_BOOL* Succeed/*[out,retval]*/)
+{
+  _TDispID _dispid(*this, OLETEXT("SetStopLossDirectOrderTicks"), DISPID(331));
+  TAutoArgs<1> _args;
+  _args[1] = Ticks /*[VT_I4:0]*/;
+  return OutRetValSetterPtr(Succeed /*[VT_BOOL:1]*/, _args, OleFunction(_dispid, _args));
+}
+
+template <class T> VARIANT_BOOL __fastcall
+INewOrderMessageDispT<T>::SetStopLossDirectOrderTicks(long Ticks/*[in]*/)
+{
+  VARIANT_BOOL Succeed;
+  this->SetStopLossDirectOrderTicks(Ticks, (VARIANT_BOOL*)&Succeed);
+  return Succeed;
 }
 
 template <class T> HRESULT __fastcall
