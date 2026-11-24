@@ -48,7 +48,7 @@ bool TTaifexConnection::CheckOrderID(const char *OrderID)
 
     if (OID.Length() != 5)
         return false;
-    for (register int i = 0; i < 5; i++)
+    for (int i = 0; i < 5; i++)
     {
         if (IsAlpha(OID[i]) == false)
             return false;
@@ -64,7 +64,7 @@ bool TTaifexConnection::CheckOrderID(nsOrderMessageDefine::MarketEnum OrderMarke
     if ((OrderMarket == nsOrderMessageDefine::mForeignFutures) ||
         (OrderMarket == nsOrderMessageDefine::mForeignOptions))
     {
-        for (register int i = 0; i < orderIDLength; i++)
+        for (int i = 0; i < orderIDLength; i++)
         {
             if (!IsAlpha(orderIDStr[i]) && (orderIDStr[i] != '_'))
                 return false;
@@ -79,7 +79,7 @@ bool TTaifexConnection::CheckOrderID(nsOrderMessageDefine::MarketEnum OrderMarke
     {
         if (orderIDLength != 5)
             return false;
-        for (register int i = 0; i < orderIDLength; i++)
+        for (int i = 0; i < orderIDLength; i++)
         {
             if (!IsAlpha(orderIDStr[i]))
                 return false;
