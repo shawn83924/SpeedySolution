@@ -140,7 +140,7 @@ void __fastcall TOrderStore_OCO::CompletePairingOCO(
 	// 如果設定價格跟第一次觸價條件一樣，直接回傳錯誤
 	if(Pair->ConditionPrice1 == Price)
 	{
-		OnOrderOCOFailed(this, Mdcomponentstrings_MD_ORDERBOOK_INVALIDOCOPRICE);
+		OnOrderOCOFailed(this, Mdcomponentstrings_MD_ORDERBOOK_REPEATEDPRICE);
 		return;
 	}
 
