@@ -16,7 +16,10 @@ object DefAccForm: TDefAccForm
   Position = poScreenCenter
   Scaled = False
   OnCreate = FormCreate
-  PixelsPerInch = 120
+  DesignSize = (
+    259
+    208)
+  PixelsPerInch = 96
   TextHeight = 22
   object Label1: TLabel
     Left = 24
@@ -34,18 +37,20 @@ object DefAccForm: TDefAccForm
   end
   object CancelButton: TButton
     Left = 135
-    Top = 169
+    Top = 156
     Width = 75
     Height = 25
+    Anchors = [akLeft, akBottom]
     Caption = #21462#28040
     ModalResult = 2
     TabOrder = 0
   end
   object OKButton: TButton
     Left = 51
-    Top = 169
+    Top = 156
     Width = 75
     Height = 25
+    Anchors = [akLeft, akBottom]
     Caption = #30906#23450
     ModalResult = 1
     TabOrder = 1

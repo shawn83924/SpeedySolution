@@ -3051,38 +3051,59 @@ void __fastcall TMainForm::FormMouseDown(TObject *Sender, TMouseButton Button, T
 	{
 		if( gOrderStore->IsLogon() == true )
 		{
-			if( GSimMatch == false )
+			if( GSimMatch == true )
 			{
-			// 移除帳號切換視窗顯示功能
-			/*
-				TBrokerUser* User = FLoginBroker->GetService()->GetAccount();
-				DefAccForm = new TDefAccForm( this );
-				for( int i = 0; i < User->FuturesAccountCount(); i++ )// -1; i >=0; i -- )
-				{
-					TAccountInfo* FutAcc = User->FuturesAccount( i );
-					DefAccForm->FUTComboBox->Items->Add( FutAcc->Account );
-				}
-				for( int i = 0; i < User->StockAccountCount(); i++ )// -1; i >=0; i -- )
-				{
-					TAccountInfo* StocAcc = User->StockAccount( i );
-					DefAccForm->TSEComboBox->Items->Add( StocAcc->Account );
-				}
-				DefAccForm->FUTComboBox->ItemIndex = 0;
-				DefAccForm->TSEComboBox->ItemIndex = 0;
-				if( DefAccForm->ShowModal() == mrOk )
-				{
-					FFutAccIndex = DefAccForm->FUTComboBox->ItemIndex;
-					FTseAccIndex = DefAccForm->TSEComboBox->ItemIndex;
-					g_Config.SetDesktopInteger( L"SpeedyUnify\\ExAccount", "TAIFEX", FFutAccIndex );
-					g_Config.SetDesktopInteger( L"SpeedyUnify\\ExAccount", "TWSE", FTseAccIndex );
-				}
-				delete DefAccForm;
-			*/
+				return;
 			}
+
+			TBrokerUser* User = FLoginBroker->GetService()->GetAccount();
+			DefAccForm = new TDefAccForm( this , TAccountShowMode::asmFutures );
+			LoadFutAccounts( User, DefAccForm->FUTComboBox );
+			LoadTseAccounts( User, DefAccForm->TSEComboBox );
+
+			bool AccountChanged = false;
+			if( DefAccForm->ShowModal() == mrOk )
+			{
+				AccountChanged = ( DefAccForm->FUTComboBox->ItemIndex != FFutAccIndex ||
+								   DefAccForm->TSEComboBox->ItemIndex != FTseAccIndex );
+				FFutAccIndex = DefAccForm->FUTComboBox->ItemIndex;
+				FTseAccIndex = DefAccForm->TSEComboBox->ItemIndex;
+				g_Config.SetDesktopInteger( L"SpeedyUnify\\ExAccount", "TAIFEX", FFutAccIndex );
+				g_Config.SetDesktopInteger( L"SpeedyUnify\\ExAccount", "TWSE", FTseAccIndex );
+			}
+			delete DefAccForm;
+			DefAccForm = NULL;
+
+			if( AccountChanged == true )
+			{
+				TUnifyDlgs::MessageDialog( Mdcomponentstrings_MD_SpeedyUnify_AppName, L"已切換交易帳號，請重啟應用程式" );
+				CloseDirectly();
+			}
+
 		}
 		else
 			TUnifyDlgs::MessageDialog( Mdcomponentstrings_MD_SpeedyUnify_AppName, L"您尚未登入交易服務器" );
 	}
+}
+//---------------------------------------------------------------------------
+void __fastcall TMainForm::LoadFutAccounts( TBrokerUser* User, TComboBox* ComboBox )
+{
+	for( int i = 0; i < User->FuturesAccountCount(); i++ )
+	{
+		TAccountInfo* FutAcc = User->FuturesAccount( i );
+		ComboBox->Items->Add( FutAcc->Account );
+	}
+	ComboBox->ItemIndex = FFutAccIndex;
+}
+//---------------------------------------------------------------------------
+void __fastcall TMainForm::LoadTseAccounts( TBrokerUser* User, TComboBox* ComboBox )
+{
+	for( int i = 0; i < User->StockAccountCount(); i++ )
+	{
+		TAccountInfo* StocAcc = User->StockAccount( i );
+		ComboBox->Items->Add( StocAcc->Account );
+	}
+	ComboBox->ItemIndex = FTseAccIndex;
 }
 //---------------------------------------------------------------------------
 void __fastcall TMainForm::UpdateAutoCancel( void )

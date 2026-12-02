@@ -48,6 +48,7 @@
 //#include "ContractViewer.h"
 //---------------------------------------------------------------------------
 class	TBrokerConfig;
+class	TBrokerUser;
 class	TSpeedyConfig;
 //---------------------------------------------------------------------------
 const int RTT_WIDTH = 100;
@@ -443,7 +444,9 @@ private:
 	void __fastcall UpdateAutoCancel( void );
 	void __fastcall OnOrderOCOFailed(System::TObject* Sender, const String& ReplyMessage);
 	void __fastcall OnPropertyUpdate(System::TObject* Sender, int OrderType, int LimitOrderTick);
-	void __fastcall SetOCOOrderProperty();
+	void __fastcall SetOCOOrderProperty( void );
+	void __fastcall LoadFutAccounts( TBrokerUser* User, TComboBox* ComboBox );
+	void __fastcall LoadTseAccounts( TBrokerUser* User, TComboBox* ComboBox );
 public:		// User declarations
 	__fastcall TMainForm(TComponent* Owner);
 	__fastcall ~TMainForm( void );
