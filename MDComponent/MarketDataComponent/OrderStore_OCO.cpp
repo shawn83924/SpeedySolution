@@ -98,44 +98,26 @@ void __fastcall TOrderStore_OCO::OrderOCO(
 	const double Price,
 	int Qty)
 {
-	int position = GetHoldPosition(Ex, Sym);
-	/*
-	if( position <= 0)
-	{
-		OnOrderOCOFailed(this, Mdcomponentstrings_MD_ORDERBOOK_NOPOSITION);
-		return;
-	}
-    */
 	AnsiString key = Ex + "_" + Sym;
-	double fillPrice = FLastPriceMap[key];
-	if(fillPrice == Price)
-	{
-		OnOrderOCOFailed(this, Mdcomponentstrings_MD_ORDERBOOK_INVALIDOCOPRICE);
-		return;
-	}
-	// Find FPairingOCO have any key match Ex_Sym
-	// If find pair, update pair's property and remove from FPairingOCO and insert to FOCOPairs
-	if( FPairingOCO.find(key) != FPairingOCO.end() )
-	{
-		TOCOPair* pair = FPairingOCO[key];
-		if(	(pair->ConditionPrice1 > fillPrice && Price > fillPrice) ||
-			(pair->ConditionPrice1 < fillPrice && Price < fillPrice) )
-		{
-            OnOrderOCOFailed(this, Mdcomponentstrings_MD_ORDERBOOK_INVALIDOCOPRICE);
-			return;
-		}
-		pair->OrderQty2 = Qty;
-		pair->ConditionPrice2 = Price;
-		pair->OrderSide2 = Side;
-		pair->State = OCOState::Pending;
-		pair->StrategyName = GetStrategyName();
-		FOCOPairs.push_back( pair );
-		FPairingOCO.erase(key);
 
-		SendDataToListener(Ex, Sym, pair, OCOUpdateType::Edit);
-		return;
-	}
-
+	// If a pairing OCO for Ex_Sym exists, this is the second leg: complete the pair.
+	// Otherwise this is the first leg: create a new pairing OCO.
+	std::map<AnsiString, TOCOPair*>::iterator it = FPairingOCO.find(key);
+	if( it != FPairingOCO.end() )
+		CompletePairingOCO( key, it->second, Side, Price, Qty );
+	else
+		CreatePairingOCO( key, Caption, Ex, Sym, Side, Price, Qty );
+}
+//---------------------------------------------------------------------------
+void __fastcall TOrderStore_OCO::CreatePairingOCO(
+	const AnsiString& Key,
+	const AnsiString& Caption,
+	const AnsiString& Ex,
+	const AnsiString& Sym,
+	nsOrderMessageDefine::SideEnum Side,
+	const double Price,
+	int Qty)
+{
 	TOCOPair* pair = new TOCOPair();
 	pair->OrderQty1 = Qty;
 	pair->ConditionPrice1 = Price;
@@ -144,8 +126,49 @@ void __fastcall TOrderStore_OCO::OrderOCO(
 	pair->Caption = Caption;
 	pair->Ex = Ex;
 	pair->Symbol = Sym;
-	FPairingOCO[key] = pair;
+	FPairingOCO[Key] = pair;
 	SendDataToListener(Ex, Sym, pair, OCOUpdateType::New);
+}
+//---------------------------------------------------------------------------
+void __fastcall TOrderStore_OCO::CompletePairingOCO(
+	const AnsiString& Key,
+	TOCOPair* Pair,
+	nsOrderMessageDefine::SideEnum Side,
+	const double Price,
+	int Qty)
+{
+	// 如果設定價格跟第一次觸價條件一樣，直接回傳錯誤
+	if(Pair->ConditionPrice1 == Price)
+	{
+		OnOrderOCOFailed(this, Mdcomponentstrings_MD_ORDERBOOK_INVALIDOCOPRICE);
+		return;
+	}
+
+	double fillPrice = FLastPriceMap[Key];
+	OCOOrderType orderType = GetOCOOrderType( Pair->ConditionPrice1, Price, fillPrice );
+
+	Pair->OrderQty2 = Qty;
+	Pair->ConditionPrice2 = Price;
+	Pair->OrderSide2 = Side;
+	Pair->State = OCOState::Pending;
+	Pair->StrategyName = GetStrategyName();
+	Pair->OrderType = orderType;
+	FOCOPairs.push_back( Pair );
+	FPairingOCO.erase(Key);
+
+	SendDataToListener(Pair->Ex, Pair->Symbol, Pair, OCOUpdateType::Edit);
+}
+//---------------------------------------------------------------------------
+OCOOrderType __fastcall TOrderStore_OCO::GetOCOOrderType(
+	const double ConditionPrice1,
+	const double ConditionPrice2,
+	const double FillPrice)
+{
+	if(ConditionPrice1 > FillPrice && ConditionPrice2 > FillPrice)
+		return DualUpOrder;
+	if(ConditionPrice1 < FillPrice && ConditionPrice2 < FillPrice)
+		return DualDownOrder;
+	return BracketOrder;
 }
 //---------------------------------------------------------------------------
 void __fastcall TOrderStore_OCO::CancelPairingOCO(
@@ -355,14 +378,91 @@ std::list<TOCOPair*>* __fastcall TOrderStore_OCO::GetPriceMatchPairs(
 		if(pair->Ex != Ex || pair->Symbol != Sym )
 			continue;
 
-		bool match1	= (pair->ConditionPrice1 >= FillPrice && pair->ConditionPrice2 >= FillPrice);
-		bool match2 = (pair->ConditionPrice1 <= FillPrice && pair->ConditionPrice2 <= FillPrice);
-		if( !match1 && !match2 )
+		bool match = false;
+		switch(pair->OrderType)
+		{
+			case DualUpOrder:
+				// FillPrice 大於等於任一觸價條件
+				match = (FillPrice >= pair->ConditionPrice1 || FillPrice >= pair->ConditionPrice2);
+				break;
+			case DualDownOrder:
+				// FillPrice 小於等於任一觸價條件
+				match = (FillPrice <= pair->ConditionPrice1 || FillPrice <= pair->ConditionPrice2);
+				break;
+			case BracketOrder:
+			default:
+			{
+				bool match1 = (pair->ConditionPrice1 >= FillPrice && pair->ConditionPrice2 >= FillPrice);
+				bool match2 = (pair->ConditionPrice1 <= FillPrice && pair->ConditionPrice2 <= FillPrice);
+				match = (match1 || match2);
+				break;
+			}
+		}
+		if( !match )
 			continue;
 
 		MatchPairs->push_back( pair );
 	}
 	return MatchPairs;
+}
+//---------------------------------------------------------------------------
+void __fastcall TOrderStore_OCO::SelectOrderCondition(
+	TOCOPair* Pair,
+	bool UseFirst,
+	int& OrderQty,
+	double& MatchPrice,
+	SideEnum& Side)
+{
+	if( UseFirst )
+	{
+		OrderQty = Pair->OrderQty1;
+		MatchPrice = Pair->ConditionPrice1;
+		Side = Pair->OrderSide1;
+	}
+	else
+	{
+		OrderQty = Pair->OrderQty2;
+		MatchPrice = Pair->ConditionPrice2;
+		Side = Pair->OrderSide2;
+	}
+}
+//---------------------------------------------------------------------------
+// BracketOrder: use the condition closest to FillPrice.
+// Trigger condition is checked in GetPriceMatchPairs.
+void __fastcall TOrderStore_OCO::GetBracketOrderCondition(
+	TOCOPair* Pair,
+	double FillPrice,
+	int& OrderQty,
+	double& MatchPrice,
+	SideEnum& Side)
+{
+	double diff1 = std::fabs(Pair->ConditionPrice1 - FillPrice);
+	double diff2 = std::fabs(Pair->ConditionPrice2 - FillPrice);
+	SelectOrderCondition( Pair, diff1 < diff2, OrderQty, MatchPrice, Side );
+}
+//---------------------------------------------------------------------------
+// DualUpOrder: always order with the lower-priced condition.
+// Trigger condition (FillPrice >= any condition price) is checked in GetPriceMatchPairs.
+void __fastcall TOrderStore_OCO::GetDualUpOrderCondition(
+	TOCOPair* Pair,
+	int& OrderQty,
+	double& MatchPrice,
+	SideEnum& Side)
+{
+	bool useFirst = Pair->ConditionPrice1 < Pair->ConditionPrice2;
+	SelectOrderCondition( Pair, useFirst, OrderQty, MatchPrice, Side );
+}
+//---------------------------------------------------------------------------
+// DualDownOrder: always order with the higher-priced condition.
+// Trigger condition (FillPrice <= any condition price) is checked in GetPriceMatchPairs.
+void __fastcall TOrderStore_OCO::GetDualDownOrderCondition(
+	TOCOPair* Pair,
+	int& OrderQty,
+	double& MatchPrice,
+	SideEnum& Side)
+{
+	bool useFirst = Pair->ConditionPrice1 > Pair->ConditionPrice2;
+	SelectOrderCondition( Pair, useFirst, OrderQty, MatchPrice, Side );
 }
 //---------------------------------------------------------------------------
 void __fastcall TOrderStore_OCO::OrderingOCO(std::list<TOCOPair*>* TOCOPairs, double fillPrice)
@@ -382,19 +482,18 @@ void __fastcall TOrderStore_OCO::OrderingOCO(std::list<TOCOPair*>* TOCOPairs, do
 		int orderQty;
 		double matchPrice;
 		SideEnum side;
-		double diff1 = std::fabs(pair->ConditionPrice1 - fillPrice);
-		double diff2 = std::fabs(pair->ConditionPrice2 - fillPrice);
-		if( diff1 < diff2 )
+		switch( pair->OrderType )
 		{
-			orderQty = pair->OrderQty1;
-			matchPrice = pair->ConditionPrice1;
-			side = pair->OrderSide1;
-		}
-		else
-		{
-			orderQty = pair->OrderQty2;
-			matchPrice = pair->ConditionPrice2;
-			side = pair->OrderSide2;
+			case DualUpOrder:
+				GetDualUpOrderCondition( pair, orderQty, matchPrice, side );
+				break;
+			case DualDownOrder:
+				GetDualDownOrderCondition( pair, orderQty, matchPrice, side );
+				break;
+			case BracketOrder:
+			default:
+				GetBracketOrderCondition( pair, fillPrice, orderQty, matchPrice, side );
+				break;
 		}
 		// Ordering OCO to market and get NID by reference.
 		// NewOrder may show a modal confirm dialog which pumps messages, market data arriving
@@ -729,6 +828,7 @@ Classes::TStringList* __fastcall TOrderStore_OCO::GetSymbols( void )
 __fastcall TOCOPair::TOCOPair(void)
 {
     NID = 0;
+	OrderType = BracketOrder;
 	IsSending = false;
 	OrderData = NULL;
 }
