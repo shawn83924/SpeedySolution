@@ -77,7 +77,16 @@ void __fastcall TUpdateForm::UpdateTimerTimer(TObject *Sender)
 				si.lpParameters = CMD.c_str();
 				si.nShow        = SW_SHOWDEFAULT;
 				si.hInstApp     = HInstance;
-				ShellExecuteExW(&si);
+				///< RestartAgent.exe 的執行層級為 requireAdministrator, 啟動時會出現 UAC 視窗.
+				if( ShellExecuteExW(&si) == FALSE )
+				{
+					///< 使用者在 UAC 視窗按「否」(ERROR_CANCELLED) 或無法執行 RestartAgent.exe.
+					String Msg = L"無法執行 RestartAgent.exe, 程式更新尚未完成.\n" +
+								 SysErrorMessage( GetLastError() ) + L"\n請重新啟動程式以再次更新.";
+					TUnifyDlgs::MessageDialog( L"線上更新", Msg );
+				}
+				else if( si.hProcess != NULL )
+					CloseHandle( si.hProcess );
 
 				Application->Terminate();
 			}

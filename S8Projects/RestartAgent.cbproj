@@ -65,7 +65,7 @@
         <DCC_Namespace>System;Xml;Data;Datasnap;Web;Soap;Vcl;Vcl.Imaging;Vcl.Touch;Vcl.Samples;Vcl.Shell;$(DCC_Namespace)</DCC_Namespace>
         <VerInfo_Build>17</VerInfo_Build>
         <ILINK_GenerateDRC>True</ILINK_GenerateDRC>
-        <IncludePath>..\UFC;..\MDComponent\MarketDataComponent;$(IncludePath)</IncludePath>
+        <IncludePath>..\MDComponent\MarketDataComponent\;..\UFC;..\MDComponent\MarketDataComponent;$(IncludePath)</IncludePath>
         <AllPackageLibs>rtl.lib;vcl.lib</AllPackageLibs>
         <LinkPackageStatics>rtl.lib;vcl.lib</LinkPackageStatics>
         <PackageImports>vcl.bpi;rtl.bpi;vclx.bpi;bdertl.bpi;bcbsmp.bpi;dclusr.bpi;dbrtl.bpi;adortl.bpi;vcldb.bpi;vcldbx.bpi;dsnap.bpi;dsnap.bpi;dsnapcon.bpi;teeui.bpi;teedb.bpi;tee.bpi;ibxpress.bpi;indycore.bpi;indysystem.bpi;$(PackageImports)</PackageImports>
@@ -83,7 +83,7 @@
         <DCC_AdditionalSwitches> -M</DCC_AdditionalSwitches>
         <DCC_CBuilderOutput>JPHNE</DCC_CBuilderOutput>
         <NoVCL>true</NoVCL>
-        <ILINK_LibraryPath>$(BDS)\lib\obj;$(ILINK_LibraryPath)</ILINK_LibraryPath>
+        <ILINK_LibraryPath>..\MDComponent\MarketDataComponent\;$(BDS)\lib\obj;$(ILINK_LibraryPath)</ILINK_LibraryPath>
     </PropertyGroup>
     <PropertyGroup Condition="'$(Base_Win32)'!=''">
         <OutputExt>exe</OutputExt>
@@ -92,6 +92,7 @@
         <Icon_MainIcon>Agent_Icon4.ico</Icon_MainIcon>
         <BCC_UserSuppliedOptions> -Vx -Ve</BCC_UserSuppliedOptions>
         <Manifest_File>$(BDS)\bin\default_app.manifest</Manifest_File>
+        <AppExecutionLevel>requireAdministrator</AppExecutionLevel>
         <DCC_Namespace>Winapi;System.Win;Data.Win;Datasnap.Win;Web.Win;Soap.Win;Xml.Win;Bde;$(DCC_Namespace)</DCC_Namespace>
         <VerInfo_Locale>1033</VerInfo_Locale>
         <TASM_Defines>_NO_VCL;$(TASM_Defines)</TASM_Defines>
@@ -142,8 +143,8 @@
         <BCC_UserSuppliedOptions> -Vx -Ve -r</BCC_UserSuppliedOptions>
         <BCC_Defines>NDEBUG;$(BCC_Defines);$(BCC_Defines)</BCC_Defines>
         <VerInfo_Locale>1033</VerInfo_Locale>
-        <VerInfo_Keys>CompanyName=MDBS Development Inc.,;FileVersion=1.0.0.24;InternalName=兆期Atrade+ Agent;LegalCopyright=MDBS Development Inc.,;LegalTrademarks=;OriginalFilename=;ProductVersion=1.0.0.24;Comments=;ProgramID=com.embarcadero.$(MSBuildProjectName);FileDescription=$(MSBuildProjectName);ProductName=$(MSBuildProjectName)</VerInfo_Keys>
-        <VerInfo_Build>24</VerInfo_Build>
+        <VerInfo_Keys>CompanyName=MDBS Development Inc.,;FileVersion=1.0.0.25;InternalName=兆期Atrade+ Agent;LegalCopyright=MDBS Development Inc.,;LegalTrademarks=;OriginalFilename=;ProductVersion=1.0.0.25;Comments=;ProgramID=com.embarcadero.$(MSBuildProjectName);FileDescription=$(MSBuildProjectName);ProductName=$(MSBuildProjectName)</VerInfo_Keys>
+        <VerInfo_Build>25</VerInfo_Build>
         <UWP_CppLogo44>logo.png</UWP_CppLogo44>
         <UWP_CppLogo150>logo.png</UWP_CppLogo150>
         <AppEnableRuntimeThemes>true</AppEnableRuntimeThemes>
@@ -154,6 +155,9 @@
         <BCC_Defines>NDEBUG;$(BCC_Defines);$(BCC_Defines)</BCC_Defines>
     </PropertyGroup>
     <ItemGroup>
+        <DelphiCompile Include="..\MDComponent\MarketDataComponent\MDComponentStrings.pas">
+            <BuildOrder>3</BuildOrder>
+        </DelphiCompile>
         <CppCompile Include="AgentForm.cpp">
             <Form>AgentMain</Form>
             <FormType>dfm</FormType>
@@ -168,9 +172,6 @@
             <BuildOrder>2</BuildOrder>
             <BuildOrder>1</BuildOrder>
         </ResFiles>
-        <DelphiCompile Include="..\MDComponent\MarketDataComponent\MDComponentStrings.pas">
-            <BuildOrder>3</BuildOrder>
-        </DelphiCompile>
         <FormResources Include="AgentForm.dfm"/>
         <BuildConfiguration Include="Release">
             <Key>Cfg_2</Key>

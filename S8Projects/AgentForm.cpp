@@ -6,6 +6,7 @@
 #include "iniFile.h"
 #include "AgentForm.h"
 #include "MDComponentStrings.hpp"
+#include <Registry.hpp>
 //---------------------------------------------------------------------------
 #pragma package(smart_init)
 #pragma resource "*.dfm"
@@ -116,10 +117,150 @@ static bool RenameDownloadedFiles( UFC::PStringList& Files, int ExtLen )
 	}
 	return Success;
 }
+//------------------------------------------------------------------------------
+/// 取得檔案的完整版本號 (例如 3.3.16.4), 讀取失敗時回傳空字串.
+static String FileVersionString( const String& FileName )
+{
+	DWORD  Handle = 0;
+	DWORD  Size   = GetFileVersionInfoSizeW( FileName.c_str(), &Handle );
+	String VerStr;
+
+	if( Size > 0 )
+	{
+		BYTE*             pBuf = new BYTE[ Size ];
+		VS_FIXEDFILEINFO* Info = NULL;
+		UINT              Len  = 0;
+
+		if( GetFileVersionInfoW( FileName.c_str(), 0, Size, pBuf ) &&
+			VerQueryValueW( pBuf, L"\\", (void**)&Info, &Len ) && Info != NULL )
+		{
+			VerStr.printf( L"%d.%d.%d.%d", HIWORD( Info->dwFileVersionMS ), LOWORD( Info->dwFileVersionMS ),
+										   HIWORD( Info->dwFileVersionLS ), LOWORD( Info->dwFileVersionLS ) );
+		}
+		delete [] pBuf;
+	}
+	return VerStr;
+}
+//------------------------------------------------------------------------------
+/// 計算資料夾 (含子資料夾) 內所有檔案的總大小 (bytes).
+static __int64 DirectorySize( const String& Dir )
+{
+	String     Path  = IncludeTrailingPathDelimiter( Dir );
+	__int64    Total = 0;
+	TSearchRec sr;
+
+	if( FindFirst( Path + L"*", faAnyFile, sr ) == 0 )
+	{
+		do
+		{
+			if( sr.Name == L"." || sr.Name == L".." )
+				continue;
+			if( ( sr.Attr & faDirectory ) != 0 )
+				Total += DirectorySize( Path + sr.Name );
+			else
+				Total += sr.Size;
+		} while( FindNext( sr ) == 0 );
+		FindClose( sr );
+	}
+	return Total;
+}
+//------------------------------------------------------------------------------
+/// 在 Root 的 Uninstall 機碼中, 尋找 InstallLocation 為 AppDir 的項目, 更新版本號、安裝日期與大小.
+/// View 為 KEY_WOW64_32KEY / KEY_WOW64_64KEY / 0, 指定要使用 32 或 64 位元的登錄檢視.
+/// 回傳 1: 已更新, 0: 找不到對應的項目, -1: 找到項目但無法寫入.
+static int UpdateUninstallKey( HKEY Root, unsigned View, const String& AppDir,
+							   const String& Version, const String& Today, int SizeKB )
+{
+	const String UNINSTALL_KEY = L"SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall";
+	TRegistry*   Reg    = new TRegistry( KEY_READ | View );
+	TStringList* Names  = new TStringList;
+	int          Result = 0;
+
+	try
+	{
+		Reg->RootKey = Root;
+		if( Reg->OpenKey( UNINSTALL_KEY, false ) == true )
+		{
+			Reg->GetKeyNames( Names );
+			Reg->CloseKey();
+		}
+
+		for( int i = 0; i < Names->Count && Result == 0; i++ )
+		{
+			String Key = UNINSTALL_KEY + L"\\" + Names->Strings[i];
+			String Location;
+
+			Reg->Access = KEY_READ | View;
+			if( Reg->OpenKey( Key, false ) == false )
+				continue;
+			if( Reg->ValueExists( L"InstallLocation" ) == true &&
+				Reg->GetDataType( L"InstallLocation" ) == rdString )
+				Location = Reg->ReadString( L"InstallLocation" );
+			Reg->CloseKey();
+			if( Location.IsEmpty() == true ||
+				SameText( ExcludeTrailingPathDelimiter( Location ), AppDir ) == false )
+				continue;
+
+			Reg->Access = KEY_READ | KEY_WRITE | View;
+			if( Reg->OpenKey( Key, false ) == false )
+			{
+				Result = -1;
+				break;
+			}
+			if( Version.IsEmpty() == false )
+				Reg->WriteString( L"DisplayVersion", Version );
+			Reg->WriteString( L"InstallDate", Today );
+			if( SizeKB > 0 )
+				Reg->WriteInteger( L"EstimatedSize", SizeKB );
+			Reg->CloseKey();
+			Result = 1;
+		}
+	}
+	__finally
+	{
+		delete Names;
+		delete Reg;
+	}
+	return Result;
+}
+//------------------------------------------------------------------------------
+/// 主程式更新後, 同步更新 Windows「已安裝的應用程式」顯示的版本號、安裝日期與大小.
+/// 安裝程式 (Inno Setup) 將這些資料寫在 HKLM, 需以系統管理員身分執行
+/// (RestartAgent.cbproj 已將執行層級設為 requireAdministrator).
+static void UpdateInstalledAppInfo( void )
+{
+	const String AppDir  = ExcludeTrailingPathDelimiter( ExtractFilePath( Application->ExeName ) );
+	const String Version = FileVersionString( IncludeTrailingPathDelimiter( AppDir ) + String( MAIN_EXE ) );
+	const String Today   = FormatDateTime( L"yyyymmdd", Now() );
+	const int    SizeKB  = (int)( DirectorySize( AppDir ) / 1024 );
+	const HKEY     Roots[] = { HKEY_LOCAL_MACHINE, HKEY_LOCAL_MACHINE, HKEY_CURRENT_USER };
+	const unsigned Views[] = { KEY_WOW64_32KEY,    KEY_WOW64_64KEY,    0                 };
+	int Result = 0;
+
+	try
+	{
+		for( int i = 0; i < 3 && Result == 0; i++ )
+			Result = UpdateUninstallKey( Roots[i], Views[i], AppDir, Version, Today, SizeKB );
+	}
+	catch( Exception& e )
+	{
+		AgentMain->Memo->Lines->Add( L"更新安裝資訊失敗: " + e.Message );
+		return;
+	}
+	if( Result > 0 )
+		AgentMain->Memo->Lines->Add( L"已更新安裝資訊[" + Version + L"]" );
+	else if( Result < 0 )
+		AgentMain->Memo->Lines->Add( L"無法寫入安裝資訊, 請確認是否以系統管理員身分執行." );
+	else
+		AgentMain->Memo->Lines->Add( L"找不到安裝資訊, 略過更新." );
+}
 //---------------------------------------------------------------------------
 __fastcall TAgentMain::TAgentMain(TComponent* Owner)
 	: TForm(Owner)
 {
+	///< 以系統管理員身分啟動時, 工作目錄不一定是程式所在的資料夾.
+	///< 之後的檔案操作都使用相對路徑, 先切換到程式所在的資料夾.
+	SetCurrentDir( ExtractFilePath( Application->ExeName ) );
 }
 //---------------------------------------------------------------------------
 void __fastcall TAgentMain::OKButtonClick(TObject *Sender)
@@ -191,6 +332,7 @@ void __fastcall TAgentMain::UpdateTimerTimer(TObject *Sender)
 			FileVersion( MAIN_EXE, VerStr );
 			Msg.printf( L"更新成新版[%s]", VerStr.c_str() );
 			AgentMain->Memo->Lines->Add( Msg );
+			UpdateInstalledAppInfo();
 		}
 	}
 	else
