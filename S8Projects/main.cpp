@@ -2866,7 +2866,12 @@ void __fastcall TMainForm::SystemInfo( void )
 	int             AppVer = g_Config.GetVersion();
 
 	///< Unify Version
-	Msg.printf( L"%s 版本: %d.%d.%d", Mdcomponentstrings_MD_SpeedyUnify_AppName, AppVer/1000000, (AppVer%1000000)/10000, (AppVer%10000)/100);
+	Msg.printf( L"%s 版本: %d.%d.%d.%d",
+				Mdcomponentstrings_MD_SpeedyUnify_AppName,
+				AppVer/1000000,
+				(AppVer%1000000)/10000,
+				(AppVer%10000)/100,
+				(AppVer%100));
 	SUVerLabel->Caption = Msg;
 	///< OS Version
 	ZeroMemory(&si, sizeof(SYSTEM_INFO));
