@@ -225,7 +225,7 @@ BOOL TNewOrderMessage::SetTakeProfit(BOOL isTrailingStop, UFCType::Int32 ticks, 
     return TRUE;
 }
 //---------------------------------------------------------------------------
-BOOL  TNewOrderMessage::SetStopLossDirectOrderTicks(int ticks)
+BOOL  TNewOrderMessage::SetTakeProfitDirectOrderTicks(int ticks)
 {
     FToMarketOrderIfOpen = false;
 
@@ -236,7 +236,7 @@ BOOL  TNewOrderMessage::SetStopLossDirectOrderTicks(int ticks)
     return TRUE;
 }
 //---------------------------------------------------------------------------
-BOOL TNewOrderMessage::SetStopLossDirecOrderPrice(const char* price)
+BOOL TNewOrderMessage::SetTakeProfitDirecOrderPrice(const char* price)
 {
     if (!IsValidDecimalFormat(price))
         return FALSE;

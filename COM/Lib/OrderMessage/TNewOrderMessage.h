@@ -99,8 +99,8 @@ public:
     UFCType::Int32                             GetAttributeCount() { return FOrderAttributes.ItemCount(); }
     BOOL                                       SetStopLoss(BOOL isTrailingStop, UFCType::Int32 ticks, const char* StopPrice, const char* OrderPrice);
     BOOL                                       SetTakeProfit(BOOL isTrailingStop, UFCType::Int32 ticks, const char* StopPriice, const char* OrderPrice);
-    BOOL                                       SetStopLossDirectOrderTicks(int ticks); // added on 2026/11/19
-    BOOL                                       SetStopLossDirecOrderPrice(const char* price); // added on 2026/11/19
+    BOOL                                       SetTakeProfitDirectOrderTicks(int ticks); // added on 2026/11/19
+    BOOL                                       SetTakeProfitDirecOrderPrice(const char* price); // added on 2026/11/19
     //BOOL                                       SetNewOrderIfMatch(const char* OrderPrice);
     void                                       ClearStopLoss()          { FStopLossSetting.SetLength(0); }   // added by Kenny to support Strategy. 2026/01/02
     void                                       ClearTakeProfit()        { FTakeProfitSetting.SetLength(0); } // added by Kenny to support Strategy. 2026/01/02

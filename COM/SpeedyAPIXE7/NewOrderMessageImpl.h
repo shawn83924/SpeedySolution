@@ -127,7 +127,7 @@ protected:
           VARIANT_BOOL* Succeed));
   STDMETHOD(ToMarketOrderIfOpen(VARIANT_BOOL yes_no));
   STDMETHOD(SetStopOrderUserData(BSTR UserData));
-  STDMETHOD(SetStopLossDirectOrderTicks(long Ticks, VARIANT_BOOL* Succeed));
+  STDMETHOD(SetTakeProfitDirectOrderTicks(long Ticks, VARIANT_BOOL* Succeed));
 };
 
 

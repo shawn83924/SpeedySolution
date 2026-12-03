@@ -772,8 +772,8 @@ STDMETHODIMP TNewOrderMessageImpl::SetStopOrderUserData(BSTR UserData)
     return S_OK;
 }
 //------------------------------------------------------------------------------
-STDMETHODIMP TNewOrderMessageImpl::SetStopLossDirectOrderTicks(long Ticks, VARIANT_BOOL* Succeed)
+STDMETHODIMP TNewOrderMessageImpl::SetTakeProfitDirectOrderTicks(long Ticks, VARIANT_BOOL* Succeed)
 {
-    *Succeed = FMessage.SetStopLossDirectOrderTicks( Ticks ) ? VARIANT_TRUE : VARIANT_FALSE;
+    *Succeed = FMessage.SetTakeProfitDirectOrderTicks( Ticks ) ? VARIANT_TRUE : VARIANT_FALSE;
     return S_OK;
 }

@@ -6,7 +6,7 @@
 // However, when applying changes via the Editor this file will be regenerated
 // and comments or formatting changes will be lost.
 // ************************************************************************ //
-// File generated on 2026/11/23 下午 06:17:49 (- $Rev: 12980 $, 1090842343).
+// File generated on 2026/12/3 下午 04:15:50 (- $Rev: 12980 $, 215120937).
 
 [
   uuid(4C3ACC93-9EC6-44E5-BFC2-883EED3A05DA),
@@ -738,7 +738,7 @@ library SpeedyAPI
     [id(0x0000014A)]
     HRESULT _stdcall SetStopOrderUserData([in] BSTR UserData);
     [id(0x0000014B)]
-    HRESULT _stdcall SetStopLossDirectOrderTicks([in] long Ticks, [out, retval] VARIANT_BOOL* Succeed);
+    HRESULT _stdcall SetTakeProfitDirectOrderTicks([in] long Ticks, [out, retval] VARIANT_BOOL* Succeed);
   };
 
   [
