@@ -675,7 +675,7 @@ int __fastcall TStockChart::PxToTickIndex( double Price )
 
 	if( IntTickPx == 0 )
 		return -1;
-	std::hash_map<int,int>::iterator Iterator = FPxToTickIndexMap.find( IntTickPx );
+	std::unordered_map<int,int>::iterator Iterator = FPxToTickIndexMap.find( IntTickPx );
 	if( Iterator == FPxToTickIndexMap.end() )///< Not found
 	{
 		String Msg;

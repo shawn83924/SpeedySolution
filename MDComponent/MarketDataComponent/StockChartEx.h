@@ -10,7 +10,7 @@
 #include <Direct2D.hpp>
 #include <ExtCtrls.hpp>
 // ---------------------------------------------------------------------------
-#include <hash_map>
+#include <unordered_map>
 #include <vector>
 #include "OrderMessageDefine.h"
 #include "StockChart.h"

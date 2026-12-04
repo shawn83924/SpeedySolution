@@ -4,9 +4,8 @@
 #define TradingBasicObjectsH
 #include "TradingUtility.h"
 //---------------------------------------------------------------------------
-// hash_value overloads for stdext::hash_map keys of UnicodeString / AnsiString.
-// hash_compare calls hash_value(key) unqualified (found via ADL); the default template
-// casts the key to size_t, which bcc32c rejects for string classes.
+// hash_value overloads for UnicodeString / AnsiString (kept for code that calls them;
+// std::unordered_map keys use the std::hash specializations provided by the RTL).
 // Hash is computed from the string contents (FNV, same as Dinkumware _Hash_value).
 namespace System
 {
@@ -158,11 +157,11 @@ template<typename VectorType, typename LockType> void DumpTradingObjVector(Vecto
 
 
 //Define Hash Map type
-typedef stdext::hash_map<String, CTradingBasicObject*> CWStrTradingObjPtrHMap;  //wide Character
-typedef stdext::hash_map<AnsiString, CTradingBasicObject*> CNStrObjectPtrHMap;  //byte Character
-typedef stdext::hash_map<long, CTradingBasicObject*> CLongObjectPtrHMap;
-typedef stdext::hash_map<short, CTradingBasicObject*> CShortObjectPtrHMap;
-typedef stdext::hash_map<short, String> CShortStringHMap;
+typedef std::unordered_map<String, CTradingBasicObject*> CWStrTradingObjPtrHMap;  //wide Character
+typedef std::unordered_map<AnsiString, CTradingBasicObject*> CNStrObjectPtrHMap;  //byte Character
+typedef std::unordered_map<long, CTradingBasicObject*> CLongObjectPtrHMap;
+typedef std::unordered_map<short, CTradingBasicObject*> CShortObjectPtrHMap;
+typedef std::unordered_map<short, String> CShortStringHMap;
 
 //Define Map type
 typedef std::map<String, CTradingBasicObject*> CWStrTradingObjPtrMap;  //wide Character

@@ -387,7 +387,7 @@ void TTickList::GenerateTicks( double BullPx, double BearPx )
 int TTickList::PxToTickIndex( double Price, bool WithException )
 {
 	int                              IntTickPx =  UFC::DoubleToInt( Price, FPxDigit );
-	std::hash_map<int,int>::iterator Iterator  = FPxToTickIndexMap.find( IntTickPx );
+	std::unordered_map<int,int>::iterator Iterator  = FPxToTickIndexMap.find( IntTickPx );
 
 	if( Iterator == FPxToTickIndexMap.end() )///< Not found
 	{
@@ -432,7 +432,7 @@ int TTickList::FindTick( double Px )
 {
 	int IntTickPx =  UFC::DoubleToInt( Px, FPxDigit );
 
-	std::hash_map<int,int>::iterator Iterator = FPxToTickIndexMap.find( IntTickPx );
+	std::unordered_map<int,int>::iterator Iterator = FPxToTickIndexMap.find( IntTickPx );
 	if( Iterator == FPxToTickIndexMap.end() )///< Not found
 		return FindNearTick( Px );
 	else

@@ -7,6 +7,7 @@
 #include <Controls.hpp>
 #include <Classes.hpp>
 #include <Forms.hpp>
+#include <unordered_map>
 #include "OrderMessageDefine.h"
 #include "MarketDataStore.h"
 #include "OrderStore.h"
@@ -163,7 +164,7 @@ private:
 	   ///< Variables about ticks.
 	   int   				  FTickCount;        ///< How many ticks.(equals to FTickArray.size())
 	   std::vector<double>    FTickArray;        ///< Ticks array.(keep all tick price)
-	   std::hash_map<int,int> FPxToTickIndexMap; ///< price to tick index map.(map price to tick index)
+	   std::unordered_map<int,int> FPxToTickIndexMap; ///< price to tick index map.(map price to tick index)
 private:
 	   int                FLastMouseX;
 	   int                FLastMouseY;

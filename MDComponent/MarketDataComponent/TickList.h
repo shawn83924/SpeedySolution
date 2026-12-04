@@ -2,6 +2,7 @@
 #ifndef TickListH
 #define TickListH
 //---------------------------------------------------------------------------
+#include <unordered_map>
 #include "UFC.h"
 #include "OrderMessageDefine.h"
 #include "MarketDataConnection.h"
@@ -40,7 +41,7 @@ private:
 	double 					FBearPx;
 	int						FPxDigit;
 	std::vector<double>    	FTickArray;        ///< Ticks array.(keep all tick price)
-	std::hash_map<int,int> 	FPxToTickIndexMap; ///< price to tick index map.(map price to tick index)
+	std::unordered_map<int,int> 	FPxToTickIndexMap; ///< price to tick index map.(map price to tick index)
 	TTNFormats              FTNFormats;
 private:
 	void GenerateTicks( double BullPx, double BearPx );
