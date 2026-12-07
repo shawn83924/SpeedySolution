@@ -143,13 +143,14 @@
         <BCC_UserSuppliedOptions> -Vx -Ve -r</BCC_UserSuppliedOptions>
         <BCC_Defines>NDEBUG;$(BCC_Defines);$(BCC_Defines)</BCC_Defines>
         <VerInfo_Locale>1033</VerInfo_Locale>
-        <VerInfo_Keys>CompanyName=MDBS Development Inc.,;FileVersion=1.0.0.25;InternalName=兆期Atrade+ Agent;LegalCopyright=MDBS Development Inc.,;LegalTrademarks=;OriginalFilename=;ProductVersion=1.0.0.25;Comments=;ProgramID=com.embarcadero.$(MSBuildProjectName);FileDescription=$(MSBuildProjectName);ProductName=$(MSBuildProjectName)</VerInfo_Keys>
-        <VerInfo_Build>25</VerInfo_Build>
+        <VerInfo_Keys>CompanyName=MDBS Development Inc.,;FileVersion=1.0.0.26;InternalName=兆期Atrade+ Agent;LegalCopyright=MDBS Development Inc.,;LegalTrademarks=;OriginalFilename=;ProductVersion=1.0.0.26;Comments=;ProgramID=com.embarcadero.$(MSBuildProjectName);FileDescription=$(MSBuildProjectName);ProductName=$(MSBuildProjectName)</VerInfo_Keys>
+        <VerInfo_Build>26</VerInfo_Build>
         <UWP_CppLogo44>logo.png</UWP_CppLogo44>
         <UWP_CppLogo150>logo.png</UWP_CppLogo150>
         <AppEnableRuntimeThemes>true</AppEnableRuntimeThemes>
         <BT_BuildType>Debug</BT_BuildType>
         <BCC_IncludePath>C:\src\MDComponent\vcl;$(BCC_IncludePath)</BCC_IncludePath>
+        <AppExecutionLevel>requireAdministrator</AppExecutionLevel>
     </PropertyGroup>
     <PropertyGroup Condition="'$(Cfg_2_Win64)'!=''">
         <BCC_Defines>NDEBUG;$(BCC_Defines);$(BCC_Defines)</BCC_Defines>
@@ -266,8 +267,9 @@
                     <ProjectProperties Name="IndexFiles">False</ProjectProperties>
                 </ProjectProperties>
                 <Excluded_Packages>
-                    <Excluded_Packages Name="$(BDSBIN)\bcboffice2k250.bpl">Embarcadero C++Builder Office 2000 Servers Package</Excluded_Packages>
-                    <Excluded_Packages Name="$(BDSBIN)\bcbofficexp250.bpl">Embarcadero C++Builder Office XP Servers Package</Excluded_Packages>
+                    <Excluded_Packages Name="C:\MBus\lib\Win32\MDComponent_XE7.bpl">MD UI Components</Excluded_Packages>
+                    <Excluded_Packages Name="C:\MBus\lib\Win32\S8MarketDataComponent_XE7.bpl">MD Speedy C++ Builder 2010 Componects</Excluded_Packages>
+                    <Excluded_Packages Name="C:\MBus\lib\Win32\MBusComponent_XE7.bpl">MBus Components for C++ Builder 2010</Excluded_Packages>
                 </Excluded_Packages>
             </CPlusPlusBuilder.Personality>
             <Platforms>
