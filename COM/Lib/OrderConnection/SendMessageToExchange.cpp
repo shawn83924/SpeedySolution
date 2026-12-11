@@ -650,8 +650,8 @@ bool TTaifexConnection::TriggerEventAndSend(TBaseMessage *Msg,
                 /* added & modified by Kenny to support Stop Price Strategy. 2026/01/02 */
                 UFC::AnsiString strategy = "";
                 TNewOrderMessage *neworder_message = dynamic_cast<TNewOrderMessage *>(Msg);
-                if (neworder_message)
-                    strategy = neworder_message->GetStopOrderSetting();
+                //if (neworder_message)
+                //    strategy = neworder_message->GetStopOrderSetting();
                 BOOL isSendSuccess = SendToOrderServerEx(Msg->GetMarket(), UserData, Order.c_str(), TradingSession, Source, Msg->GetGroup(), Msg->GetNID(), CNID, peerIP, signatureStr, msgCAPlainText, msgCASessionID, caSerialNumber, strategy);
                 /* end added & modified by Kenny */
                 if (isSendSuccess == TRUE)

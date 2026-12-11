@@ -58,6 +58,40 @@ BOOL TTaifexConnection::TouchOrderControl(TTouchOrderCommand* toc)
         return MBusClient->EndSend(MHandle);
     }
 
+    // is StopOrder
+    std::string order_strategy = toc->GetStopOrderStrategy();
+    if (!order_strategy.empty())
+    {
+        std::string action = toc->GetTriggeredAction();
+        std::string user_data = toc->GetUserData();
+        long long NID = GenerateNID(nsOrderMessageDefine::mtNew);
+        toc->SetNID(NID);
+
+        MTHandle        MHandle;
+        MApp* MBusClient = FTransport->GetMApp();
+        MBusClient->BeginSend(MHandle, SUBJECT_TOUCH_REQUEST, FID);
+        
+        MBusClient->WriteInt64(MHandle, "NID", NID);
+        Glog->fprintf("  [NID]:%lld", NID);
+        
+        MBusClient->WriteString(MHandle, "ID", FID);
+        Glog->fprintf("  [ID]:%s", FID.c_str());
+
+        MBusClient->WriteString(MHandle, "STRATEGY", order_strategy.c_str());
+        Glog->fprintf("  [STRATEGY]:%s", order_strategy.c_str());
+
+        MBusClient->WriteString(MHandle, "STOP_ORDER", action.c_str());
+        Glog->fprintf("  [STOP_ORDER]:%s", action.c_str());
+
+        if (!user_data.empty())
+        {
+            MBusClient->WriteString(MHandle, "USER_DATA", user_data.c_str());
+            Glog->fprintf("  [USER_DATA]:%s", user_data.c_str());
+        }
+        
+        return MBusClient->EndSend(MHandle);
+    }
+
     // verify the symbol of touch order
     nsOrderMessageDefine::MarketEnum market = toc->GetMarket();
     std::string symbol = toc->GetSymbol();
