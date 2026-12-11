@@ -1649,9 +1649,7 @@ void __fastcall TMainForm::LoginButtonClick(TObject *Sender)
 		if( FLoginBroker->GetService()->LoginBroker( IDEdit->Text, PasswordEdit->Text, errMsg ) == true )
 		{
 			gUser.LoginUserID         = IDEdit->Text;
-			LogFilePrefix.printf( L"MEGAAtradePlus_%s", IDEdit->Text );
 			FLoginBroker->GetService()->ClearPosition( IDEdit->Text );
-			OrderStore->OrderLogFileNamePrefix = LogFilePrefix;
 		#ifdef __TO_TEST
 			OrderStore->IP            = "192.168.0.22";
 			OrderStore->Port          = 45678;
@@ -1699,6 +1697,11 @@ void __fastcall TMainForm::LoginButtonClick(TObject *Sender)
 			}
 			if( User->FuturesAccountCount() > 0 && User->StockAccountCount() > 0 )
 				gUser.AccountType = hatBoth;
+			///< 委託紀錄檔依「登入ID + 期貨帳號 + 證券帳號」區分，避免切換交易帳號後回補到其他帳號的紀錄
+			String FutAccount  = OrderStore->Account;
+			String TWSEAccount = OrderStore->TWSEAccount;
+			LogFilePrefix.printf( L"MEGAAtradePlus_%s_%s_%s", IDEdit->Text.c_str(), FutAccount.c_str(), TWSEAccount.c_str() );
+			OrderStore->OrderLogFileNamePrefix = LogFilePrefix;
 			if( FSpeedyCfg->IsProxy == false ) ///< Logon Speedy
 				FProxyLogon = false;
 			else
