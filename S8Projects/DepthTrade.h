@@ -330,6 +330,10 @@ __published:	// IDE-managed Components
 	void __fastcall CancelAllOCOBuyClick(TObject *Sender);
 	void __fastcall CancelAllOCOSellClick(TObject *Sender);
 	void __fastcall FilledStopProfitToggleSwitchClick(TObject *Sender);
+	void __fastcall StopTickEditChange(TObject *Sender);
+	void __fastcall StopProfitTickEditChange(TObject *Sender);
+	void __fastcall StepEditChange(TObject *Sender);
+	void __fastcall StepCountEditChange(TObject *Sender);
 
 private:	// Interface TOrderQtyListener
 	virtual void OrderQtyChanged( MarketEnum Market, const String& Symbol, SideEnum Side, double Px, int Qty);
@@ -378,6 +382,7 @@ private:	// User declarations
 	void __fastcall OnPositionClosed( void );
 	void __fastcall EnableStopAfterFilled( bool Enable );
 	void __fastcall UpdateFilledStopSetting( void );
+	bool __fastcall ChangeTickEdit( TEdit* Edit, TUpDown* UpDown, int& LastTick );
 	void __fastcall NuclearBuy( void );
 	void __fastcall NuclearSell( void );
 	void __fastcall UpdateNuclearLimit( void );
@@ -462,6 +467,11 @@ private:
 	SideEnum FTakeProfitSide;
 	double   FTakeProfitPrice;
 	int      FTakeProfitQty;
+	bool     FTickEditChanging; ///< ChangeTickEdit() is updating the edit text.
+	int      FLastStopTick;     ///< Last valid value of StopTickEdit.
+	int      FLastProfitTick;   ///< Last valid value of StopProfitTickEdit.
+	int      FLastStep;         ///< Last valid value of StepEdit.
+	int      FLastStepCount;    ///< Last valid value of StepCountEdit.
 private:
 	TColor __fastcall GetFixColor( int Index );
 	TColor __fastcall GetTickColor( int Index );

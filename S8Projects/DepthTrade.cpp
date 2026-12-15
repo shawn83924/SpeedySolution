@@ -1145,6 +1145,8 @@ bool __fastcall TDepthForm::LoadProperty( const String& Profile )
 	AutoStopProfitRadioGroup->ItemIndex  = g_Config.GetBoolProperty( Profile,"ProfitUsePercent", false ); ///< Use Tick
 	StopProfitTickUpDown->Position       = g_Config.GetIntegerProperty( Profile, "ProfitAfterFilledTick", 10  ); ///< 10 Ticks
 	StopProfitPercentComboBox->ItemIndex = g_Config.GetIntegerProperty( Profile,"ProfitAfterFilledPercent", 5 ); ///< 3%
+	FLastStopTick   = StopTickUpDown->Position;
+	FLastProfitTick = StopProfitTickUpDown->Position;
 
 	OrderBookList->Step            = g_Config.GetIntegerProperty( Profile ,"Step", 1 );
 	OrderBookList->StepCount       = g_Config.GetIntegerProperty( Profile ,"StepCount", 0 );
@@ -1173,6 +1175,8 @@ bool __fastcall TDepthForm::LoadProperty( const String& Profile )
 	SliceOrderSwitch->State = ( OrderBookList->SetEnable == true)?tssOn:tssOff;
 	StepUpDown->Position = OrderBookList->Step;
 	StepCountUpDown->Position = OrderBookList->StepCount;
+	FLastStep      = StepUpDown->Position;
+	FLastStepCount = StepCountUpDown->Position;
 	int ExchangeComboBoxIdx = g_Config.GetIntegerProperty( Profile ,"ExchangeComboBox", 0 );
 	InitExchangeComboBox(ExchangeComboBoxIdx);  ///< Must set index before LoadCustomList() counts the list.
 	LoadCustomList();
@@ -3203,7 +3207,6 @@ void __fastcall TDepthForm::CancelAllOCOSellClick(TObject *Sender)
 	OrderBookList->DelAllSellOCO();
 }
 //---------------------------------------------------------------------------
-
 void __fastcall TDepthForm::FilledStopProfitToggleSwitchClick(TObject *Sender)
 {
 	UpdateFilledStopSetting();
@@ -3214,6 +3217,77 @@ void __fastcall TDepthForm::FilledStopProfitToggleSwitchClick(TObject *Sender)
 	StopProfitTickEdit->Enabled        = TakeProfitOn;
 	StopProfitTickUpDown->Enabled      = TakeProfitOn;
 	StopProfitPercentComboBox->Enabled = TakeProfitOn;
+}
+//---------------------------------------------------------------------------
+void __fastcall TDepthForm::StopTickEditChange(TObject *Sender)
+{
+	if( ChangeTickEdit( StopTickEdit, StopTickUpDown, FLastStopTick ) == false )
+		return;
+
+	ApplyStopTick( StopTickUpDown->Position, StopProfitTickUpDown->Position );
+}
+//---------------------------------------------------------------------------
+void __fastcall TDepthForm::StopProfitTickEditChange(TObject *Sender)
+{
+	if( ChangeTickEdit( StopProfitTickEdit, StopProfitTickUpDown, FLastProfitTick ) == false )
+		return;
+
+	ApplyStopTick( StopTickUpDown->Position, StopProfitTickUpDown->Position );
+}
+//---------------------------------------------------------------------------
+void __fastcall TDepthForm::StepEditChange(TObject *Sender)
+{
+	if( ChangeTickEdit( StepEdit, StepUpDown, FLastStep ) == false )
+		return;
+
+	OrderBookList->Step = StepUpDown->Position;
+}
+//---------------------------------------------------------------------------
+void __fastcall TDepthForm::StepCountEditChange(TObject *Sender)
+{
+	if( ChangeTickEdit( StepCountEdit, StepCountUpDown, FLastStepCount ) == false )
+		return;
+
+	OrderBookList->StepCount = StepCountUpDown->Position;
+}
+//---------------------------------------------------------------------------
+/// Set the edit value to the up-down control.
+/// Valid value  : set UpDown->Position, keep it as LastTick, return true.
+/// Invalid value: restore the edit to LastTick, return false.
+bool __fastcall TDepthForm::ChangeTickEdit( TEdit* Edit, TUpDown* UpDown, int& LastTick )
+{
+	int  Tick;
+	int  SelStart;
+	bool Valid;
+
+	if( FTickEditChanging == true ) ///< Text changed by this function, skip.
+		return false;
+	FTickEditChanging = true;
+	try
+	{
+		SelStart = Edit->SelStart;
+		Valid    = TryStrToInt( Edit->Text, Tick ) && Tick >= UpDown->Min && Tick <= UpDown->Max;
+		if( Valid == true )
+			LastTick = Tick;
+		else
+		{
+			if( LastTick < UpDown->Min || LastTick > UpDown->Max ) ///< No valid value yet.
+				LastTick = UpDown->Position;
+			Edit->Text = String( LastTick );
+			SelStart--; ///< Caret goes back to where the invalid input began.
+		}
+		UpDown->Position = LastTick; ///< Updates the edit text, keep the caret position.
+		if( SelStart < 0 )
+			SelStart = 0;
+		if( SelStart > Edit->Text.Length() )
+			SelStart = Edit->Text.Length();
+		Edit->SelStart = SelStart;
+	}
+	__finally
+	{
+		FTickEditChanging = false;
+	}
+	return Valid;
 }
 //---------------------------------------------------------------------------
 

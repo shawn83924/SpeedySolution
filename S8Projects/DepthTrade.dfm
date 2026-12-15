@@ -2312,6 +2312,10 @@ object DepthForm: TDepthForm
         Font.Style = []
         ParentDoubleBuffered = False
         ParentFont = False
+        ExplicitLeft = 0
+        ExplicitTop = 0
+        ExplicitWidth = 0
+        ExplicitHeight = 0
         object SettingScrollBox: TScrollBox
           Left = 0
           Top = 0
@@ -2777,6 +2781,7 @@ object DepthForm: TDepthForm
             ParentFont = False
             TabOrder = 9
             Text = '1'
+            OnChange = StepCountEditChange
             OnKeyUp = EditKeyUp
             OnMouseActivate = EditMouseActivate
             OnMouseDown = EditMouseDown
@@ -2800,6 +2805,7 @@ object DepthForm: TDepthForm
             ParentFont = False
             TabOrder = 10
             Text = '5'
+            OnChange = StepEditChange
             OnKeyUp = EditKeyUp
             OnMouseActivate = EditMouseActivate
             OnMouseDown = EditMouseDown
@@ -3760,7 +3766,8 @@ object DepthForm: TDepthForm
             MaxLength = 2
             ParentFont = False
             TabOrder = 4
-            Text = '10'
+            Text = '14'
+            OnChange = StopProfitTickEditChange
             OnKeyUp = EditKeyUp
             OnMouseActivate = EditMouseActivate
             OnMouseDown = EditMouseDown
@@ -3776,7 +3783,7 @@ object DepthForm: TDepthForm
             Margins.Bottom = 5
             Associate = StopProfitTickEdit
             Min = 1
-            Position = 10
+            Position = 14
             TabOrder = 3
             OnChangingEx = StopProfitTickUpDownChangingEx
           end
@@ -3799,6 +3806,7 @@ object DepthForm: TDepthForm
             ParentFont = False
             TabOrder = 0
             Text = '10'
+            OnChange = StopTickEditChange
             OnKeyUp = EditKeyUp
             OnMouseActivate = EditMouseActivate
             OnMouseDown = EditMouseDown
@@ -3829,6 +3837,10 @@ object DepthForm: TDepthForm
         DoubleBuffered = True
         ImageIndex = 3
         ParentDoubleBuffered = False
+        ExplicitLeft = 0
+        ExplicitTop = 0
+        ExplicitWidth = 0
+        ExplicitHeight = 0
         object SplitPanel: TPanel
           Left = 0
           Top = 0
@@ -4572,6 +4584,10 @@ object DepthForm: TDepthForm
         DoubleBuffered = True
         ImageIndex = 1
         ParentDoubleBuffered = False
+        ExplicitLeft = 0
+        ExplicitTop = 0
+        ExplicitWidth = 0
+        ExplicitHeight = 0
         object ColorScrollBox: TScrollBox
           Left = 0
           Top = 0
@@ -4740,7 +4756,7 @@ object DepthForm: TDepthForm
             Left = 0
             Top = 65
             Width = 198
-            Height = 31
+            Height = 22
             Margins.Left = 5
             Margins.Top = 5
             Margins.Right = 5
@@ -4756,6 +4772,7 @@ object DepthForm: TDepthForm
             ParentFont = False
             TabOrder = 2
             OnChange = FixRowColorBoxChange
+            ExplicitHeight = 31
           end
           object StaticText4: TStaticText
             AlignWithMargins = True
@@ -4814,7 +4831,7 @@ object DepthForm: TDepthForm
             Left = 0
             Top = 168
             Width = 198
-            Height = 31
+            Height = 22
             Margins.Left = 5
             Margins.Top = 5
             Margins.Right = 5
@@ -4830,6 +4847,7 @@ object DepthForm: TDepthForm
             ParentFont = False
             TabOrder = 5
             OnChange = TickColorBoxChange
+            ExplicitHeight = 31
           end
           object StaticText2: TStaticText
             AlignWithMargins = True
@@ -4887,7 +4905,7 @@ object DepthForm: TDepthForm
             Left = 0
             Top = 269
             Width = 198
-            Height = 31
+            Height = 22
             Margins.Left = 5
             Margins.Top = 5
             Margins.Right = 5
@@ -4903,6 +4921,7 @@ object DepthForm: TDepthForm
             ParentFont = False
             TabOrder = 8
             OnChange = BuyTextColorBoxChange
+            ExplicitHeight = 31
           end
           object StaticText3: TStaticText
             AlignWithMargins = True
@@ -4960,7 +4979,7 @@ object DepthForm: TDepthForm
             Left = 0
             Top = 371
             Width = 198
-            Height = 31
+            Height = 22
             Margins.Left = 5
             Margins.Top = 5
             Margins.Right = 5
@@ -4976,6 +4995,7 @@ object DepthForm: TDepthForm
             ParentFont = False
             TabOrder = 11
             OnChange = SellTextColorBoxChange
+            ExplicitHeight = 31
           end
         end
       end
@@ -5611,7 +5631,7 @@ object DepthForm: TDepthForm
     Left = 288
     Top = 328
     Bitmap = {
-      494C010103000800DC010F000F00FFFFFFFFFF10FFFFFFFFFFFFFFFF424D3600
+      494C010103000800E4010F000F00FFFFFFFFFF10FFFFFFFFFFFFFFFF424D3600
       00000000000036000000280000003C0000000F0000000100200000000000100E
       000000000000000000000000000000000000DD7C3C00DD7C3C00DD7C3C00DD7C
       3C00DD7C3C00DD7C3C00DD7C3C00DD7C3C00DD7C3C00DD7C3C00DD7C3C00DD7C
