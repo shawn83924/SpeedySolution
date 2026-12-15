@@ -3042,44 +3042,6 @@ object DepthForm: TDepthForm
             Font.Style = [fsBold]
             ParentFont = False
           end
-          object StopTickEdit: TEdit
-            Left = 93
-            Top = 146
-            Width = 44
-            Height = 27
-            Margins.Left = 5
-            Margins.Top = 5
-            Margins.Right = 5
-            Margins.Bottom = 5
-            Font.Charset = ANSI_CHARSET
-            Font.Color = clWindowText
-            Font.Height = -17
-            Font.Name = 'Arial'
-            Font.Style = []
-            ImeMode = imSAlpha
-            MaxLength = 2
-            ParentFont = False
-            TabOrder = 0
-            Text = '10'
-            OnKeyUp = EditKeyUp
-            OnMouseActivate = EditMouseActivate
-            OnMouseDown = EditMouseDown
-          end
-          object StopTickUpDown: TUpDown
-            Left = 137
-            Top = 146
-            Width = 25
-            Height = 27
-            Margins.Left = 5
-            Margins.Top = 5
-            Margins.Right = 5
-            Margins.Bottom = 5
-            Associate = StopTickEdit
-            Min = 1
-            Position = 10
-            TabOrder = 1
-            OnChangingEx = StopTickUpDownChangingEx
-          end
           object StopToggleSwitch: TToggleSwitch
             Left = 8
             Top = 28
@@ -3097,128 +3059,6 @@ object DepthForm: TDepthForm
             TabOrder = 2
             ThumbWidth = 20
             OnClick = StopToggleSwitchClick
-          end
-          object StopProfitTickUpDown: TUpDown
-            Left = 137
-            Top = 244
-            Width = 25
-            Height = 27
-            Margins.Left = 5
-            Margins.Top = 5
-            Margins.Right = 5
-            Margins.Bottom = 5
-            Associate = StopProfitTickEdit
-            Min = 1
-            Position = 10
-            TabOrder = 3
-            OnChangingEx = StopProfitTickUpDownChangingEx
-          end
-          object StopProfitTickEdit: TEdit
-            Left = 93
-            Top = 244
-            Width = 44
-            Height = 27
-            Margins.Left = 5
-            Margins.Top = 5
-            Margins.Right = 5
-            Margins.Bottom = 5
-            Font.Charset = ANSI_CHARSET
-            Font.Color = clWindowText
-            Font.Height = -17
-            Font.Name = 'Arial'
-            Font.Style = []
-            ImeMode = imSAlpha
-            MaxLength = 2
-            ParentFont = False
-            TabOrder = 4
-            Text = '10'
-            OnKeyUp = EditKeyUp
-            OnMouseActivate = EditMouseActivate
-            OnMouseDown = EditMouseDown
-          end
-          object StopProfitPercentComboBox: TComboBox
-            Left = 93
-            Top = 281
-            Width = 68
-            Height = 30
-            Margins.Left = 5
-            Margins.Top = 5
-            Margins.Right = 5
-            Margins.Bottom = 5
-            Style = csDropDownList
-            Font.Charset = ANSI_CHARSET
-            Font.Color = clWindowText
-            Font.Height = -17
-            Font.Name = #24494#36575#27491#40657#39636
-            Font.Style = []
-            ItemIndex = 5
-            ParentFont = False
-            TabOrder = 5
-            Text = '3.0'
-            OnChange = StopPercentComboBoxChange
-            Items.Strings = (
-              '0.5'
-              '1.0'
-              '1.5'
-              '2.0'
-              '2.5'
-              '3.0'
-              '3.5'
-              '4.0'
-              '4.5'
-              '5.0'
-              '5.5'
-              '6.0'
-              '6.5'
-              '7.0'
-              '7.5'
-              '8.0'
-              '8.5'
-              '9.0'
-              '9.5'
-              '10.0')
-          end
-          object StopPercentComboBox: TComboBox
-            Left = 93
-            Top = 179
-            Width = 68
-            Height = 30
-            Margins.Left = 5
-            Margins.Top = 5
-            Margins.Right = 5
-            Margins.Bottom = 5
-            Style = csDropDownList
-            Font.Charset = ANSI_CHARSET
-            Font.Color = clWindowText
-            Font.Height = -17
-            Font.Name = #24494#36575#27491#40657#39636
-            Font.Style = []
-            ItemIndex = 5
-            ParentFont = False
-            TabOrder = 6
-            Text = '3.0'
-            OnChange = StopPercentComboBoxChange
-            Items.Strings = (
-              '0.5'
-              '1.0'
-              '1.5'
-              '2.0'
-              '2.5'
-              '3.0'
-              '3.5'
-              '4.0'
-              '4.5'
-              '5.0'
-              '5.5'
-              '6.0'
-              '6.5'
-              '7.0'
-              '7.5'
-              '8.0'
-              '8.5'
-              '9.0'
-              '9.5'
-              '10.0')
           end
           object NuclearGroupBox: TGroupBox
             Left = 4
@@ -3752,24 +3592,6 @@ object DepthForm: TDepthForm
             TabOrder = 8
             OnClick = AutoStopRadioGroupClick
           end
-          object FilledStopToggleSwitch: TToggleSwitch
-            Left = 8
-            Top = 123
-            Width = 112
-            Height = 24
-            Margins.Left = 5
-            Margins.Top = 5
-            Margins.Right = 5
-            Margins.Bottom = 5
-            State = tssOn
-            StateCaptions.CaptionOn = #38283#21855#20572#25613
-            StateCaptions.CaptionOff = #38364#38281#20572#25613
-            SwitchHeight = 18
-            SwitchWidth = 38
-            TabOrder = 9
-            ThumbWidth = 20
-            OnClick = FilledStopToggleSwitchClick
-          end
           object FilledStopProfitToggleSwitch: TToggleSwitch
             Left = 5
             Top = 224
@@ -3817,6 +3639,184 @@ object DepthForm: TDepthForm
               #30334#20998#27604)
             TabOrder = 12
             OnClick = AutoStopRadioGroupClick
+          end
+          object FilledStopToggleSwitch: TToggleSwitch
+            Left = 8
+            Top = 123
+            Width = 112
+            Height = 24
+            Margins.Left = 5
+            Margins.Top = 5
+            Margins.Right = 5
+            Margins.Bottom = 5
+            State = tssOn
+            StateCaptions.CaptionOn = #38283#21855#20572#25613
+            StateCaptions.CaptionOff = #38364#38281#20572#25613
+            SwitchHeight = 18
+            SwitchWidth = 38
+            TabOrder = 9
+            ThumbWidth = 20
+            OnClick = FilledStopToggleSwitchClick
+          end
+          object StopPercentComboBox: TComboBox
+            Left = 93
+            Top = 179
+            Width = 68
+            Height = 30
+            Margins.Left = 5
+            Margins.Top = 5
+            Margins.Right = 5
+            Margins.Bottom = 5
+            Style = csDropDownList
+            Font.Charset = ANSI_CHARSET
+            Font.Color = clWindowText
+            Font.Height = -17
+            Font.Name = #24494#36575#27491#40657#39636
+            Font.Style = []
+            ItemIndex = 5
+            ParentFont = False
+            TabOrder = 6
+            Text = '3.0'
+            OnChange = StopPercentComboBoxChange
+            Items.Strings = (
+              '0.5'
+              '1.0'
+              '1.5'
+              '2.0'
+              '2.5'
+              '3.0'
+              '3.5'
+              '4.0'
+              '4.5'
+              '5.0'
+              '5.5'
+              '6.0'
+              '6.5'
+              '7.0'
+              '7.5'
+              '8.0'
+              '8.5'
+              '9.0'
+              '9.5'
+              '10.0')
+          end
+          object StopProfitPercentComboBox: TComboBox
+            Left = 93
+            Top = 281
+            Width = 68
+            Height = 30
+            Margins.Left = 5
+            Margins.Top = 5
+            Margins.Right = 5
+            Margins.Bottom = 5
+            Style = csDropDownList
+            Font.Charset = ANSI_CHARSET
+            Font.Color = clWindowText
+            Font.Height = -17
+            Font.Name = #24494#36575#27491#40657#39636
+            Font.Style = []
+            ItemIndex = 5
+            ParentFont = False
+            TabOrder = 5
+            Text = '3.0'
+            OnChange = StopPercentComboBoxChange
+            Items.Strings = (
+              '0.5'
+              '1.0'
+              '1.5'
+              '2.0'
+              '2.5'
+              '3.0'
+              '3.5'
+              '4.0'
+              '4.5'
+              '5.0'
+              '5.5'
+              '6.0'
+              '6.5'
+              '7.0'
+              '7.5'
+              '8.0'
+              '8.5'
+              '9.0'
+              '9.5'
+              '10.0')
+          end
+          object StopProfitTickEdit: TEdit
+            Left = 93
+            Top = 247
+            Width = 44
+            Height = 27
+            Margins.Left = 5
+            Margins.Top = 5
+            Margins.Right = 5
+            Margins.Bottom = 5
+            Font.Charset = ANSI_CHARSET
+            Font.Color = clWindowText
+            Font.Height = -17
+            Font.Name = 'Arial'
+            Font.Style = []
+            ImeMode = imSAlpha
+            MaxLength = 2
+            ParentFont = False
+            TabOrder = 4
+            Text = '10'
+            OnKeyUp = EditKeyUp
+            OnMouseActivate = EditMouseActivate
+            OnMouseDown = EditMouseDown
+          end
+          object StopProfitTickUpDown: TUpDown
+            Left = 137
+            Top = 247
+            Width = 25
+            Height = 27
+            Margins.Left = 5
+            Margins.Top = 5
+            Margins.Right = 5
+            Margins.Bottom = 5
+            Associate = StopProfitTickEdit
+            Min = 1
+            Position = 10
+            TabOrder = 3
+            OnChangingEx = StopProfitTickUpDownChangingEx
+          end
+          object StopTickEdit: TEdit
+            Left = 93
+            Top = 146
+            Width = 44
+            Height = 27
+            Margins.Left = 5
+            Margins.Top = 5
+            Margins.Right = 5
+            Margins.Bottom = 5
+            Font.Charset = ANSI_CHARSET
+            Font.Color = clWindowText
+            Font.Height = -17
+            Font.Name = 'Arial'
+            Font.Style = []
+            ImeMode = imSAlpha
+            MaxLength = 2
+            ParentFont = False
+            TabOrder = 0
+            Text = '10'
+            OnKeyUp = EditKeyUp
+            OnMouseActivate = EditMouseActivate
+            OnMouseDown = EditMouseDown
+          end
+          object StopTickUpDown: TUpDown
+            Left = 137
+            Top = 146
+            Width = 25
+            Height = 27
+            Margins.Left = 5
+            Margins.Top = 5
+            Margins.Right = 5
+            Margins.Bottom = 5
+            Associate = StopTickEdit
+            Min = 1
+            Position = 10
+            TabOrder = 1
+            OnChangingEx = StopTickUpDownChangingEx
           end
         end
       end
@@ -5611,7 +5611,7 @@ object DepthForm: TDepthForm
     Left = 288
     Top = 328
     Bitmap = {
-      494C010103000800D4010F000F00FFFFFFFFFF10FFFFFFFFFFFFFFFF424D3600
+      494C010103000800D8010F000F00FFFFFFFFFF10FFFFFFFFFFFFFFFF424D3600
       00000000000036000000280000003C0000000F0000000100200000000000100E
       000000000000000000000000000000000000DD7C3C00DD7C3C00DD7C3C00DD7C
       3C00DD7C3C00DD7C3C00DD7C3C00DD7C3C00DD7C3C00DD7C3C00DD7C3C00DD7C
