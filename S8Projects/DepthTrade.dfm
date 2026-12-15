@@ -3593,7 +3593,7 @@ object DepthForm: TDepthForm
             OnClick = AutoStopRadioGroupClick
           end
           object FilledStopProfitToggleSwitch: TToggleSwitch
-            Left = 5
+            Left = 8
             Top = 224
             Width = 112
             Height = 24
@@ -3608,7 +3608,7 @@ object DepthForm: TDepthForm
             SwitchWidth = 38
             TabOrder = 10
             ThumbWidth = 20
-            OnClick = FilledStopToggleSwitchClick
+            OnClick = FilledStopProfitToggleSwitchClick
           end
           object DelOnCloseToggleSwitch: TToggleSwitch
             Left = 5
@@ -3642,7 +3642,7 @@ object DepthForm: TDepthForm
           end
           object FilledStopToggleSwitch: TToggleSwitch
             Left = 8
-            Top = 123
+            Top = 124
             Width = 112
             Height = 24
             Margins.Left = 5
@@ -5611,7 +5611,7 @@ object DepthForm: TDepthForm
     Left = 288
     Top = 328
     Bitmap = {
-      494C010103000800D8010F000F00FFFFFFFFFF10FFFFFFFFFFFFFFFF424D3600
+      494C010103000800DC010F000F00FFFFFFFFFF10FFFFFFFFFFFFFFFF424D3600
       00000000000036000000280000003C0000000F0000000100200000000000100E
       000000000000000000000000000000000000DD7C3C00DD7C3C00DD7C3C00DD7C
       3C00DD7C3C00DD7C3C00DD7C3C00DD7C3C00DD7C3C00DD7C3C00DD7C3C00DD7C

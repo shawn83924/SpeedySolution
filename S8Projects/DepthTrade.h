@@ -329,6 +329,7 @@ __published:	// IDE-managed Components
 	void __fastcall MarketToggleSwitchClick(TObject *Sender);
 	void __fastcall CancelAllOCOBuyClick(TObject *Sender);
 	void __fastcall CancelAllOCOSellClick(TObject *Sender);
+	void __fastcall FilledStopProfitToggleSwitchClick(TObject *Sender);
 
 private:	// Interface TOrderQtyListener
 	virtual void OrderQtyChanged( MarketEnum Market, const String& Symbol, SideEnum Side, double Px, int Qty);
@@ -376,6 +377,7 @@ private:	// User declarations
 	void __fastcall SetEditTag( void );
 	void __fastcall OnPositionClosed( void );
 	void __fastcall EnableStopAfterFilled( bool Enable );
+	void __fastcall UpdateFilledStopSetting( void );
 	void __fastcall NuclearBuy( void );
 	void __fastcall NuclearSell( void );
 	void __fastcall UpdateNuclearLimit( void );

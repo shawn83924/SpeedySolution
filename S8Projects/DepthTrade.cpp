@@ -1179,7 +1179,7 @@ bool __fastcall TDepthForm::LoadProperty( const String& Profile )
 	InitSmartOrderTabs(QuickTabBtn);
 	ApplyStopTick( StopTickUpDown->Position, StopProfitTickUpDown->Position );
 	RatioComboBoxChange( NULL );
-	FilledStopToggleSwitchClick( NULL );
+	UpdateFilledStopSetting();
 	SliceOrderSwitchClick( NULL );
 	LoadColor();
 	LoadStopSetting();
@@ -2211,7 +2211,22 @@ void __fastcall TDepthForm::OnPositionClosed( void )
 //---------------------------------------------------------------------------
 void __fastcall TDepthForm::FilledStopToggleSwitchClick(TObject *Sender)
 {
-	if( FilledStopToggleSwitch->State == tssOn || FilledStopProfitToggleSwitch->State == tssOn )
+	UpdateFilledStopSetting();
+
+	bool StopLossOn   = ( FilledStopToggleSwitch->State == tssOn );
+	///< Stop loss settings are editable only when stop loss is on.
+	AutoStopRadioGroup->Enabled  = StopLossOn;
+	StopTickEdit->Enabled        = StopLossOn;
+	StopTickUpDown->Enabled      = StopLossOn;
+	StopPercentComboBox->Enabled = StopLossOn;
+}
+//---------------------------------------------------------------------------
+void __fastcall TDepthForm::UpdateFilledStopSetting( void )
+{
+	bool StopLossOn   = ( FilledStopToggleSwitch->State == tssOn );
+	bool TakeProfitOn = ( FilledStopProfitToggleSwitch->State == tssOn );
+
+	if( StopLossOn == true || TakeProfitOn == true )
 		EnableStopAfterFilled( true );
 	else
 		EnableStopAfterFilled( false );
@@ -3188,3 +3203,17 @@ void __fastcall TDepthForm::CancelAllOCOSellClick(TObject *Sender)
 	OrderBookList->DelAllSellOCO();
 }
 //---------------------------------------------------------------------------
+
+void __fastcall TDepthForm::FilledStopProfitToggleSwitchClick(TObject *Sender)
+{
+	UpdateFilledStopSetting();
+	bool TakeProfitOn = ( FilledStopProfitToggleSwitch->State == tssOn );
+
+	///< Take profit settings are editable only when take profit is on.
+	AutoStopProfitRadioGroup->Enabled  = TakeProfitOn;
+	StopProfitTickEdit->Enabled        = TakeProfitOn;
+	StopProfitTickUpDown->Enabled      = TakeProfitOn;
+	StopProfitPercentComboBox->Enabled = TakeProfitOn;
+}
+//---------------------------------------------------------------------------
+
