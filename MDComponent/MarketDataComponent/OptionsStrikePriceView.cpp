@@ -621,9 +621,23 @@ int __fastcall TOptionsStrikePriceView::StrikePxFieldWidth( void )
 {
 	int NameWidth    = FBufferBmp->Canvas->TextWidth( FDisplayName ) + 8;
 	int CaptionWidth = FBufferBmp->Canvas->TextWidth( Mdcomponentstrings_MD_OPTIONS_TBAR_STRIKEPX ) + 8;
-	if( NameWidth >  CaptionWidth )
-		return NameWidth;
-	return CaptionWidth;
+	int MaxWidth     = ( NameWidth > CaptionWidth ) ? NameWidth : CaptionWidth;
+
+	///< 取所有履約價內容文字的最大寬度, 避免內容比標題長時被截斷
+	for( register int i = 0; i < FCallList->Count; i++ )
+	{
+		TOptRecord* Rec = (TOptRecord*)(FCallList->Items[i]);
+
+		if( Rec == NULL || Rec->IsUnderlying() == true ) ///< 標的列為整列繪製, 不受此欄寬限制
+			continue;
+		int RowIndex = Rec->GetRowIndex();
+		if( RowIndex < 2 || RowIndex >= FStrikePriceList->Count )
+			continue;
+		int TextWidth = FBufferBmp->Canvas->TextWidth( FStrikePriceList->Strings[ RowIndex ] ) + 8;
+		if( TextWidth > MaxWidth )
+			MaxWidth = TextWidth;
+	}
+	return MaxWidth;
 }
 //---------------------------------------------------------------------------
 void __fastcall TOptionsStrikePriceView::CalSize( void )
