@@ -432,6 +432,9 @@ private:
 	double __fastcall GetTakeProfitPrice( double Px, int OrigTick, nsOrderMessageDefine::SideEnum OrderSide );
 	bool __fastcall CheckStopLoss( int PxTick );
 	bool __fastcall CheckTakeProfit( int PxTick );
+	void __fastcall GetLimitTicks( int& BullTick, int& BearTick );
+	int  __fastcall ClampToLimitTick( int Tick );
+	bool __fastcall HasLimitRoom( int OrigTick, bool IsUp );
 	///< Condition Order
 	void __fastcall EnableConditionOrder( bool Enable );
 	void __fastcall EnableOCO( bool Enable );

@@ -1338,7 +1338,7 @@ double __fastcall TOrderBookList::GetBetterPrice( double Px, int BetterTick )
 	int Index = FTickList->FindTick( Px );
 
 	Index -= BetterTick;
-	return FTickList->GetPxFromIndex( Index , false );
+	return FTickList->GetPxFromIndex( ClampToLimitTick( Index ), false );
 }
 //------------------------------------------------------------------------------
 TColor  __fastcall TOrderBookList::DarkerColor( TColor OrigCol )
@@ -3809,6 +3809,58 @@ void __fastcall TOrderBookList::SetTakeProfitPercent( double Percent )
 		FTakeProfitPercent = 0.0;
 }
 //---------------------------------------------------------------------------
+/// Get the tick index range of the real limit prices.
+/// The tick list may be wider than the limits, ex: TX options with bull price < 300.
+void __fastcall TOrderBookList::GetLimitTicks( int& BullTick, int& BearTick )
+{
+	BullTick = 0;
+	BearTick = FTickList->ItemCount() - 1;
+	if( FStore == NULL || BearTick < 0 )
+		return;
+
+	BasicInformation* Info = FStore->GetBasicInformation( FExchange, FSymbol, false );
+	if( Info == NULL )
+		return;
+
+	double BullPx = Info->GetBullPrice();
+	double BearPx = Info->GetBearPrice();
+	if( BullPx <= 0 || BullPx < BearPx ) ///< No valid limit price, use the whole tick list.
+		return;
+
+	int LimitBull = FTickList->FindTick( BullPx );
+	int LimitBear = FTickList->FindTick( BearPx );
+	///< FindTick() returns the lower tick when not matched, keep it inside the bear price.
+	if( LimitBear > 0 && FTickList->GetPxFromIndex( LimitBear, false ) < BearPx - 0.000001 )
+		LimitBear--;
+	if( LimitBull <= LimitBear )
+	{
+		BullTick = LimitBull;
+		BearTick = LimitBear;
+	}
+}
+//---------------------------------------------------------------------------
+int __fastcall TOrderBookList::ClampToLimitTick( int Tick )
+{
+	int BullTick, BearTick;
+
+	GetLimitTicks( BullTick, BearTick );
+	if( Tick > BearTick )
+		Tick = BearTick;
+	if( Tick < BullTick )
+		Tick = BullTick;
+	return Tick;
+}
+//---------------------------------------------------------------------------
+/// Is there any tick between the filled price and the limit price?
+/// If not, the clamped stop price equals the filled price and triggers at once.
+bool __fastcall TOrderBookList::HasLimitRoom( int OrigTick, bool IsUp )
+{
+	int BullTick, BearTick;
+
+	GetLimitTicks( BullTick, BearTick );
+	return IsUp ? ( OrigTick > BullTick ) : ( OrigTick < BearTick );
+}
+//---------------------------------------------------------------------------
 double __fastcall TOrderBookList::GetStopLossPrice( double Px, int OrigTick, nsOrderMessageDefine::SideEnum OrderSide )
 {
 	int OrderTick;
@@ -3843,7 +3895,7 @@ double __fastcall TOrderBookList::GetStopLossPrice( double Px, int OrigTick, nsO
 			OrderTick = FTickList->PxToTickIndex( OrderPx , false );
 		}
 	}
-	return FTickList->GetPxFromIndex( OrderTick );
+	return FTickList->GetPxFromIndex( ClampToLimitTick( OrderTick ) );
 }
 //---------------------------------------------------------------------------
 double __fastcall TOrderBookList::GetTakeProfitPrice( double Px, int OrigTick, nsOrderMessageDefine::SideEnum OrderSide )
@@ -3880,7 +3932,7 @@ double __fastcall TOrderBookList::GetTakeProfitPrice( double Px, int OrigTick, n
 			OrderTick = FTickList->PxToTickIndex( OrderPx , false );
 		}
 	}
-	return FTickList->GetPxFromIndex( OrderTick );
+	return FTickList->GetPxFromIndex( ClampToLimitTick( OrderTick ) );
 }
 //---------------------------------------------------------------------------
 bool __fastcall TOrderBookList::CheckStopLoss( int OrigTick )
@@ -3909,10 +3961,11 @@ bool __fastcall TOrderBookList::CheckTakeProfit( int OrigTick )
 //---------------------------------------------------------------------------
 void TOrderBookList::OnFill(nsOrderMessageDefine::SideEnum Side, double Px, int Qty, int TickCount)
 {
-	int OrigTick = FTickList->PxToTickIndex( Px, false );
+	int  OrigTick = FTickList->PxToTickIndex( Px, false );
+	bool IsBuy    = ( Side == nsOrderMessageDefine::sBuy );
 
 	///< Trigger Stop loss event.
-	if( FAutoStopLoss == true && CheckStopLoss( OrigTick ) == true  )
+	if( FAutoStopLoss == true && CheckStopLoss( OrigTick ) == true && HasLimitRoom( OrigTick, !IsBuy ) == true )
 	{
 		if( FOnAutoStopLoss != NULL )
 		{
@@ -3924,7 +3977,7 @@ void TOrderBookList::OnFill(nsOrderMessageDefine::SideEnum Side, double Px, int 
 		}
 	}
 	///< Trigger Take Profit event.
-	if( FAutoTakeProfit == true && CheckTakeProfit( OrigTick ) == true  )
+	if( FAutoTakeProfit == true && CheckTakeProfit( OrigTick ) == true && HasLimitRoom( OrigTick, IsBuy ) == true )
 	{
 		if( FOnAutoTakeProfit != NULL )
 		{

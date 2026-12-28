@@ -3763,7 +3763,7 @@ object DepthForm: TDepthForm
             Font.Name = 'Arial'
             Font.Style = []
             ImeMode = imSAlpha
-            MaxLength = 2
+            MaxLength = 3
             ParentFont = False
             TabOrder = 4
             Text = '14'
@@ -3783,6 +3783,7 @@ object DepthForm: TDepthForm
             Margins.Bottom = 5
             Associate = StopProfitTickEdit
             Min = 1
+            Max = 999
             Position = 14
             TabOrder = 3
             OnChangingEx = StopProfitTickUpDownChangingEx
@@ -3802,7 +3803,7 @@ object DepthForm: TDepthForm
             Font.Name = 'Arial'
             Font.Style = []
             ImeMode = imSAlpha
-            MaxLength = 2
+            MaxLength = 3
             ParentFont = False
             TabOrder = 0
             Text = '10'
@@ -3822,6 +3823,7 @@ object DepthForm: TDepthForm
             Margins.Bottom = 5
             Associate = StopTickEdit
             Min = 1
+            Max = 999
             Position = 10
             TabOrder = 1
             OnChangingEx = StopTickUpDownChangingEx
