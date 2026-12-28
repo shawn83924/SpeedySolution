@@ -3783,7 +3783,7 @@ object DepthForm: TDepthForm
             Margins.Bottom = 5
             Associate = StopProfitTickEdit
             Min = 1
-            Max = 1000
+            Max = 9999
             Position = 14
             TabOrder = 3
             Thousands = False
@@ -3824,7 +3824,7 @@ object DepthForm: TDepthForm
             Margins.Bottom = 5
             Associate = StopTickEdit
             Min = 1
-            Max = 1000
+            Max = 9999
             Position = 10
             TabOrder = 1
             Thousands = False
