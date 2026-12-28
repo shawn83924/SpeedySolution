@@ -117,7 +117,7 @@ STDMETHODIMP TTouchOrderCommandImpl::SetUserData(BSTR data)
 }
 // ---------------------------------------------------------------------------
 STDMETHODIMP TTouchOrderCommandImpl::SetTriggeredActionNewOrder(INewOrderMessage* order,
-		  VARIANT_BOOL* value)
+          VARIANT_BOOL* value)
 {
 	VARIANT MessageInstance;
 	order->get_Instance( &MessageInstance );
@@ -199,10 +199,8 @@ STDMETHODIMP TTouchOrderCommandImpl::GetLastErrorMsg(BSTR* Value)
 	return S_OK;
 }
 // ---------------------------------------------------------------------------
-STDMETHODIMP TTouchOrderCommandImpl::SetTriggeredAction(
-	ICancelOrderMessage* to_cancel,
-	INewOrderMessage* to_add,
-	VARIANT_BOOL* value)
+STDMETHODIMP TTouchOrderCommandImpl::SetTriggeredAction(ICancelOrderMessage* to_cancel,
+          INewOrderMessage* to_add, VARIANT_BOOL* value)
 {
 	VARIANT CancelInstance;
 	VARIANT NewInstance;

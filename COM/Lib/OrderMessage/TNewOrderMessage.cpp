@@ -92,6 +92,30 @@ static BOOL IsValidDecimalFormat(const char* decimal_value)
     return TRUE;
 }
 //---------------------------------------------------------------------------
+// mutaully exclusive table about stop order setting
+// Acronym
+//    SL: stop_loss 
+//   TSL: trailing_stop_loss
+//  SLDO: stop_loss_direct_order
+//    TP: take_profit
+//   TTP: trailing_take_profit
+//  TMIO: to_mark_order_if_open
+//  'x' mean mutauly excludive
+//        | SL   | TSL | SLDO | TP   | TTP | TMIO |
+//    --------------------------------------------- 
+//    SL  |      |  x  |  x   |  OCO |  x  |  x   |
+//    --------------------------------------------- 
+//   TSL  |  x   |     |  x   |  x   |  x  |  x   |  
+//    --------------------------------------------- 
+//  SLDO  |  x   |  x  |      |  x   |  x  |  x   |
+//    --------------------------------------------- 
+//    TP  |  OCO |  x  |  x   |      |  x  |  x   |
+//    --------------------------------------------- 
+//   TTP  |  x   |  x  |  x   |  x   |     |  x   |
+//    --------------------------------------------- 
+//  TMIO  |  x   |  x  |  x   |  x   |  x  |      |
+//    ---------------------------------------------
+//---------------------------------------------------------------------------
 BOOL TNewOrderMessage::SetStopLoss(BOOL isTrailingStop, UFCType::Int32 ticks, const char* StopPrice, const char* OrderPrice)
 {
     FStopOrderError = "";
@@ -117,6 +141,7 @@ BOOL TNewOrderMessage::SetStopLoss(BOOL isTrailingStop, UFCType::Int32 ticks, co
         }
 
         FStopLossSetting.AppendPrintf("ts=1&ticks=%d", ticks);
+        FTakeProfitSetting.SetLength(0);
     }
     else
     {
@@ -139,27 +164,9 @@ BOOL TNewOrderMessage::SetStopLoss(BOOL isTrailingStop, UFCType::Int32 ticks, co
     if (OrderPrice && OrderPrice[0])
         FStopLossSetting.AppendPrintf("&px=%s", OrderPrice);
 
-    /*
-    UFC::AnsiString stop_price;
-    if (!StopPrice || !StopPrice[0])
-        stop_price = "spx=0";
-    else
-        stop_price.AppendPrintf("spx=%s", StopPrice);
-    
-    UFC::AnsiString order_price;
-    if (!OrderPrice || !OrderPrice[0])
-        order_price = "px=0";
-    else
-        order_price.AppendPrintf("px=%s", OrderPrice);
-    
-    if (isTrailingStop)
-        FStopLossSetting = "ts=1";
-    else
-        FStopLossSetting = "";
-    
-    
-    FStopLossSetting.AppendPrintf("&ticks=%d&%s&%s", ticks, stop_price.c_str(), order_price.c_str());
-    */
+    // clear the setting stop loss direct order
+    FNewOrderIfMatchSetting.SetLength(0);
+    FToMarketOrderIfOpen = false;
 
     return TRUE;    
 }
@@ -189,6 +196,7 @@ BOOL TNewOrderMessage::SetTakeProfit(BOOL isTrailingStop, UFCType::Int32 ticks, 
         }
 
         FTakeProfitSetting.AppendPrintf("ts=1&ticks=%d", ticks);
+        FStopLossSetting.SetLength(0);
     }
     else
     {
@@ -210,13 +218,40 @@ BOOL TNewOrderMessage::SetTakeProfit(BOOL isTrailingStop, UFCType::Int32 ticks, 
     
     if (OrderPrice && OrderPrice[0])
         FTakeProfitSetting.AppendPrintf("&px=%s", OrderPrice);
-                  
+    
+    FNewOrderIfMatchSetting.SetLength(0);
+    FToMarketOrderIfOpen = false;
+
     return TRUE;
 }
 //---------------------------------------------------------------------------
+BOOL  TNewOrderMessage::SetTakeProfitDirectOrderTicks(int ticks)
+{
+    FToMarketOrderIfOpen = false;
+
+    FStopLossSetting.SetLength(0);
+    FTakeProfitSetting.SetLength(0);
+    FNewOrderIfMatchSetting.Printf("ticks=%d", ticks);
+
+    return TRUE;
+}
+//---------------------------------------------------------------------------
+BOOL TNewOrderMessage::SetTakeProfitDirecOrderPrice(const char* price)
+{
+    if (!IsValidDecimalFormat(price))
+        return FALSE;
+
+    FToMarketOrderIfOpen = false;
+    FStopLossSetting.SetLength(0);
+    FTakeProfitSetting.SetLength(0);
+    FNewOrderIfMatchSetting.Printf("px=%s", price);
+    return TRUE;
+}
 //---------------------------------------------------------------------------
 const char* TNewOrderMessage::GetStopOrderSetting()
 {
+    // the format of StopOrder Setting
+    // [stop loss setting] ; [take profit setting] ; [new order if match setting] ; [mio=[0|1]] ; [user_data] ;
     if (FStopLossSetting.IsEmpty() && 
         FTakeProfitSetting.IsEmpty() && 
         FNewOrderIfMatchSetting.IsEmpty() && 
@@ -241,6 +276,10 @@ const char* TNewOrderMessage::GetStopOrderSetting()
     else
         FStopOrderSetting += "mio=0;";
 
+    if (!FStopOrderUserData.IsEmpty())
+        FStopOrderSetting += FStopOrderUserData;
+    FStopOrderSetting += ";";
+
     return FStopOrderSetting.c_str();
 }
 //---------------------------------------------------------------------------
@@ -249,6 +288,36 @@ const char* TNewOrderMessage::GetStopOrderError()
     if (FStopOrderError.IsEmpty())
         return "";
     return FStopOrderError.c_str();
+}
+//---------------------------------------------------------------------------
+void TNewOrderMessage::ToMarketOrderIfOpen(BOOL yes_no)
+{
+    FToMarketOrderIfOpen = yes_no;
+    if (FToMarketOrderIfOpen)
+    {
+        FStopLossSetting.SetLength(0);
+        FTakeProfitSetting.SetLength(0);
+        FNewOrderIfMatchSetting.SetLength(0);
+    }
+}
+//---------------------------------------------------------------------------
+void TNewOrderMessage::SetStopOrderUserData(const char* user_defined)
+{
+    FStopOrderUserData.SetLength(0);
+    if (!user_defined || !user_defined[0])
+        return;
+
+    size_t length = strlen(user_defined);
+    for (size_t i= 0; i < length; ++i)
+    {
+        char a = user_defined[i];
+        if (a == ';')
+            FStopOrderUserData.AppendPrintf("%3B");
+        else if (a == '%')
+            FStopOrderUserData.AppendPrintf("%25");
+        else
+            FStopOrderUserData.AppendPrintf("%c", a);
+    }
 }
 //---------------------------------------------------------------------------
 nsOrderMessageDefine::TradingSessionIDEnum TNewOrderMessage::GetTradingSessionID( void )

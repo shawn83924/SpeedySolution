@@ -184,8 +184,9 @@ public :
         bool enabled;
         unsigned int hour;
         unsigned int minute;
+        unsigned int second;
 
-        ExecutionTimer() : enabled(false), hour(0), minute(0) {}
+        ExecutionTimer() : enabled(false), hour(0), minute(0), second(0) {}
     };
 
 private:
@@ -292,7 +293,7 @@ public:
     // 注意：一般價量判斷條件跟時間條件只能擇一使用。有設定價量判斷的話時間條件就不會產生作用
     // return false:失敗 可能原因1:未呼叫 BeginEditing() 進入編輯模式 2：hour > 23 或 minute > 59
     //         true:成功
-    bool SetExecutionTime(unsigned int hour, unsigned int minute);
+    bool SetExecutionTime(unsigned int hour, unsigned int minute, unsigned int sec);
 
     // 當 xxxxComp() 跟 Conjunction() 回傳 0 或 EndEditing() 回傳 false 時取得錯誤訊息
     const char* GetLastErrMsg() { return lastErrMsg.c_str(); }

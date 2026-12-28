@@ -1,4 +1,4 @@
-#include <comdef.h>
+// comdef.h not shipped with RAD Studio 37 SDK; only _com_error (commented out below) needed it
 #include "ITWCAAPIImpl.h"
 
 static BSTR MultiBytesToBSTR(const char* mb_data)

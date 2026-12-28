@@ -764,3 +764,16 @@ STDMETHODIMP TNewOrderMessageImpl::ToMarketOrderIfOpen(VARIANT_BOOL yes_no)
 	FMessage.ToMarketOrderIfOpen(yes_no);
 	return S_OK;
 }
+//------------------------------------------------------------------------------
+STDMETHODIMP TNewOrderMessageImpl::SetStopOrderUserData(BSTR UserData)
+{
+    AnsiString userData( UserData );
+    FMessage.SetStopOrderUserData( userData.c_str() );
+    return S_OK;
+}
+//------------------------------------------------------------------------------
+STDMETHODIMP TNewOrderMessageImpl::SetTakeProfitDirectOrderTicks(long Ticks, VARIANT_BOOL* Succeed)
+{
+    *Succeed = FMessage.SetTakeProfitDirectOrderTicks( Ticks ) ? VARIANT_TRUE : VARIANT_FALSE;
+    return S_OK;
+}

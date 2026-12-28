@@ -3,11 +3,11 @@
 #ifndef UniFSCCAObjectH
 #define UniFSCCAObjectH
 //---------------------------------------------------------------------------
+#include "ApiCADllObject.h"
+
 #ifdef WIN32
 #include "IFSCATLAPI.h"
 #endif  //#ifdef WIN32
-
-#include "ApiCADllObject.h"
 
 //--------------------------------------------------------------------------
 class CUniFSCCAObject : public CApiCADllObject

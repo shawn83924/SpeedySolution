@@ -167,56 +167,56 @@ int TOrderConnectionImpl::GetVersion( bool IsProxy )
 //------------------------------------------------------------------------------
 HRESULT __fastcall TOrderConnectionImpl::FireOnConnected()
 {
-	for( register size_t i=0;i< FEventList.size(); i ++ )
+	for( size_t i=0;i< FEventList.size(); i ++ )
 		FEventList[i]->OnConnected( );
 	return S_OK;
 }
 //------------------------------------------------------------------------------
 HRESULT __fastcall TOrderConnectionImpl::FireOnDisconnected()
 {
-	for( register size_t i=0;i< FEventList.size(); i ++ )
+	for( size_t i=0;i< FEventList.size(); i ++ )
 		FEventList[i]->OnDisconnected( );
 	return S_OK;
 }
 //------------------------------------------------------------------------------
 HRESULT __fastcall TOrderConnectionImpl::FireOnLogonReply(BSTR Message,Speedyapi_tlb::LogonResultEnum Result, long ConnectionID)
 {
-	for( register size_t i=0;i< FEventList.size(); i ++ )
+	for( size_t i=0;i< FEventList.size(); i ++ )
 		FEventList[i]->OnLogonReply( Message, Result, ConnectionID );
 	return S_OK;
 }
 //------------------------------------------------------------------------------
 HRESULT __fastcall TOrderConnectionImpl::FireOnRecoverFinished( long Count )
 {
-	for( register size_t i=0;i<  FEventList.size(); i ++ )
+	for( size_t i=0;i<  FEventList.size(); i ++ )
 		FEventList[i]->OnRecoverFinished( Count );
 	return S_OK;
 }
 //------------------------------------------------------------------------------
 HRESULT __fastcall TOrderConnectionImpl::FireOnCancelWorking( Speedyapi_tlb::CancelWorkingResultEnum  Result, long Count )
 {
-	for( register size_t i=0;i<  FEventList.size(); i ++ )
+	for( size_t i=0;i<  FEventList.size(); i ++ )
 		FEventList[i]->OnCancelWorking( Result, Count );
 	return S_OK;
 }
 //------------------------------------------------------------------------------
 HRESULT __fastcall TOrderConnectionImpl::FireOnChangePasswordReply( Speedyapi_tlb::ChangePasswordEnum Result, BSTR Message )
 {
-	for( register size_t i=0;i<  FEventList.size(); i ++ )
+	for( size_t i=0;i<  FEventList.size(); i ++ )
 		 FEventList[i]->OnChangePasswordReply( Result, Message );
 	return S_OK;
 }
 //------------------------------------------------------------------------------
 HRESULT __fastcall TOrderConnectionImpl::FireOnExecutionReport(IExecutionReportMessage* Msg ,  Speedyapi_tlb::ExecDupEnum ExecPossDup )
 {
-	for( register size_t i=0;i< FEventList.size(); i ++ )
+	for( size_t i=0;i< FEventList.size(); i ++ )
 		FEventList[i]->OnExecutionReport( Msg, ExecPossDup );
 	return S_OK;
 }
 //------------------------------------------------------------------------------
 HRESULT __fastcall TOrderConnectionImpl::FireOnNews(INewsMessage* News )
 {
-	for( register size_t i=0;i< FEventList.size(); i ++ )
+	for( size_t i=0;i< FEventList.size(); i ++ )
 		FEventList[i]->OnNews( News );
 	return S_OK;
 }
@@ -301,6 +301,7 @@ STDMETHODIMP TOrderConnectionImpl::Connect(BSTR RemoteIP, long RemotePort)
 }
 //------------------------------------------------------------------------------
 STDMETHODIMP TOrderConnectionImpl::Connect2(BSTR RemoteIP, long RemotePort, long TimeoutSec)
+
 {
 	UFC::BufferedLog::Printf( " *** Call[%s] *** ",__FUNCTION__ );
 	if( FConnection != NULL )
@@ -347,6 +348,7 @@ STDMETHODIMP TOrderConnectionImpl::LogonProxy(BSTR ID, BSTR Password, BSTR Accou
 }
 //------------------------------------------------------------------------------
 STDMETHODIMP TOrderConnectionImpl::Logon(BSTR ID, BSTR PASSWD, BSTR ACCOUNT, ConnectionTypeEnum Type)
+
 {
 	UFC::BufferedLog::Printf( " *** Call[%s] *** ",__FUNCTION__ );
 	if( FConnection != NULL )
@@ -454,6 +456,7 @@ STDMETHODIMP TOrderConnectionImpl::QuoteRequest(IQuoteRequestMessage* Msg)
 }
 //------------------------------------------------------------------------------
 STDMETHODIMP TOrderConnectionImpl::OrderStatusRequest(IOrderStatusRequestMessage* Msg)
+
 {
 	UFC::BufferedLog::Printf( " *** Call[%s] *** ",__FUNCTION__ );
 	if( FConnection != NULL )
@@ -520,6 +523,7 @@ STDMETHODIMP TOrderConnectionImpl::GenerateUniqueID(MarketEnum Market, MessageTy
 }
 //------------------------------------------------------------------------------
 STDMETHODIMP TOrderConnectionImpl::GetBrokerID(MarketEnum Market, BSTR* BrokerID)
+
 {
 	UFC::BufferedLog::Printf( " *** Call[%s] *** ",__FUNCTION__ );
 	if( FConnection != NULL )
@@ -631,6 +635,7 @@ STDMETHODIMP TOrderConnectionImpl::SetDebugLogEx(BSTR FileName)
 }
 //------------------------------------------------------------------------------
 STDMETHODIMP TOrderConnectionImpl::Recover(BSTR BeginTime, RecoverTypeEnum Type, RecoverMarketEnum Market)
+
 {
 	UFC::BufferedLog::Printf( " *** Call[%s] *** ",__FUNCTION__ );
 	if( FConnection != NULL )
@@ -823,7 +828,7 @@ STDMETHODIMP TOrderConnectionImpl::URLEncode(BSTR URL, BSTR* EncodeURL)
 	AnsiString strMsg( URL );
 	String     strEncode;
 
-	for( register int i=0; i< strMsg.Length(); i++)
+	for( int i=0; i< strMsg.Length(); i++)
 	{
 	   unsigned char cChar = *(strMsg.c_str()+i);
 
@@ -915,6 +920,7 @@ STDMETHODIMP TOrderConnectionImpl::get_BuildDate(BSTR* Value)
 }
 //-----------------------------------------------------------------------------
 STDMETHODIMP TOrderConnectionImpl::IsTAIFEXFutures(BSTR Symbol, VARIANT_BOOL* Result)
+
 {
 	if( FConnection != NULL )
 	{
@@ -928,6 +934,7 @@ STDMETHODIMP TOrderConnectionImpl::IsTAIFEXFutures(BSTR Symbol, VARIANT_BOOL* Re
 }
 //-----------------------------------------------------------------------------
 STDMETHODIMP TOrderConnectionImpl::IsTAIFEXOptions(BSTR Symbol, VARIANT_BOOL* Result)
+
 {
 	if( FConnection != NULL )
 	{
@@ -1105,6 +1112,7 @@ STDMETHODIMP TOrderConnectionImpl::get_LocalIP(BSTR* Value)
 }
 //-----------------------------------------------------------------------------
 STDMETHODIMP TOrderConnectionImpl::ChangePassword(BSTR Password, BSTR NewPassword)
+
 {
 	if( FConnection != NULL )
 	{

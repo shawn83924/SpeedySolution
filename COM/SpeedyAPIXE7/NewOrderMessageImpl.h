@@ -126,6 +126,8 @@ protected:
   STDMETHOD(SetTakeProfit(VARIANT_BOOL IsTrailingStop, long Ticks, BSTR StopPrice, BSTR OrderPrice,
           VARIANT_BOOL* Succeed));
   STDMETHOD(ToMarketOrderIfOpen(VARIANT_BOOL yes_no));
+  STDMETHOD(SetStopOrderUserData(BSTR UserData));
+  STDMETHOD(SetTakeProfitDirectOrderTicks(long Ticks, VARIANT_BOOL* Succeed));
 };
 
 

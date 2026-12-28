@@ -8,6 +8,9 @@ static std::string priceNomalize(double price)
     if (price == 0.0)
         return "0";
 
+    ss.precision(5);
+    ss << std::fixed;
+
     if (price > 0)
         ss << price + 0.00001;
     else
@@ -199,6 +202,7 @@ void TTouchOrderCommand::ClearTriggeredAction()
 BOOL TTouchOrderCommand::ToTriggeredAction(TNewOrderMessage* order)
 {
     ClearTriggeredAction();
+    FOrderStrategy.clear();
 
     // 目前僅支援國內證劵跟國內期貨下單
     nsOrderMessageDefine::MarketEnum market = order->GetMarket();
@@ -606,6 +610,8 @@ BOOL TTouchOrderCommand::ToTriggeredAction(TNewOrderMessage* order)
         FTriggeredAction.insert(std::make_pair("user_data", encoded_userdata));
     }      
 
+    FOrderStrategy = order->GetStopOrderSetting();
+
     FTouchedActionType = taNewOrder;
     FTouchedActionMarket = market;
     FTouchedActionSymbol = symbol;
@@ -616,6 +622,7 @@ BOOL TTouchOrderCommand::ToTriggeredAction(TNewOrderMessage* order)
 BOOL TTouchOrderCommand::ToTriggeredAction(TCancelOrderMessage* order)
 {
     ClearTriggeredAction();
+    FOrderStrategy.clear();
 
     nsOrderMessageDefine::MarketEnum market = order->GetMarket();
     if (nsOrderMessageDefine::mTSE == market ||
@@ -842,6 +849,7 @@ BOOL TTouchOrderCommand::ToTriggeredAction(TCancelOrderMessage* order)
 BOOL TTouchOrderCommand::ToTriggeredAction(TReplaceOrderMessage* order)
 {
     ClearTriggeredAction();
+    FOrderStrategy.clear();
 
     nsOrderMessageDefine::MarketEnum market = order->GetMarket();
     if (nsOrderMessageDefine::/*MarketEnum::*/mTSE == market ||
@@ -1066,6 +1074,7 @@ BOOL TTouchOrderCommand::ToTriggeredAction(TReplaceOrderMessage* order)
 BOOL TTouchOrderCommand::ToTriggeredAction(TTouchOrderCommand* toc)
 {
     ClearTriggeredAction();
+    FOrderStrategy.clear();
 
     // 目前只支援刪觸價單
     if (toc && 
@@ -1131,6 +1140,7 @@ BOOL TTouchOrderCommand::ToTriggeredAction(TTouchOrderCommand* toc)
 BOOL TTouchOrderCommand::ToTriggeredAction(const char* warning)
 {
     ClearTriggeredAction();
+    FOrderStrategy.clear();
 
     if (!warning || !warning[0])
     {
@@ -1163,6 +1173,7 @@ BOOL TTouchOrderCommand::ToTriggeredAction(const char* warning)
 BOOL TTouchOrderCommand::ToTriggeredAction(TCancelOrderMessage* to_cancel, TNewOrderMessage* to_add)
 {
     ClearTriggeredAction();
+    FOrderStrategy.clear();
 
     if (to_cancel->GetMarket() != to_add->GetMarket())
     {
@@ -1693,6 +1704,18 @@ BOOL TTouchOrderCommand::Verify()
         if (FTouchOrderID.empty())
         {
             FLastErrMsg = "Miss touch order id for Pause/Active/Remove to control touch order!";
+            return FALSE;
+        }
+
+        return TRUE;
+    }
+
+    // is StopOrder
+    if (!FOrderStrategy.empty())
+    {
+        if (FTriggeredAction.empty())
+        {
+            FLastErrMsg = "Triggered action is not specified!";
             return FALSE;
         }
 

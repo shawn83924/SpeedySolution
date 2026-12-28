@@ -61,6 +61,7 @@ private:
     std::map<std::string, std::string> FTriggeredAction2; // 次要觸發行為
     std::string FTriggeringCondition;
     std::string FTriggerExpression;
+    std::string FOrderStrategy; //停損停利單/開盤轉市價的設定
     
     std::string FLastErrMsg;
 
@@ -175,6 +176,7 @@ public:
     void SetLastErrorMsg(const char* msg)                           { FLastErrMsg = msg; }
     // 檢查設定是否正確 
     BOOL Verify();
+    std::string GetStopOrderStrategy()                              { return FOrderStrategy; }
 };
 
 #endif

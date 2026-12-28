@@ -48,7 +48,7 @@ bool TTaifexConnection::CheckOrderID(const char *OrderID)
 
     if (OID.Length() != 5)
         return false;
-    for (register int i = 0; i < 5; i++)
+    for (int i = 0; i < 5; i++)
     {
         if (IsAlpha(OID[i]) == false)
             return false;
@@ -64,7 +64,7 @@ bool TTaifexConnection::CheckOrderID(nsOrderMessageDefine::MarketEnum OrderMarke
     if ((OrderMarket == nsOrderMessageDefine::mForeignFutures) ||
         (OrderMarket == nsOrderMessageDefine::mForeignOptions))
     {
-        for (register int i = 0; i < orderIDLength; i++)
+        for (int i = 0; i < orderIDLength; i++)
         {
             if (!IsAlpha(orderIDStr[i]) && (orderIDStr[i] != '_'))
                 return false;
@@ -79,7 +79,7 @@ bool TTaifexConnection::CheckOrderID(nsOrderMessageDefine::MarketEnum OrderMarke
     {
         if (orderIDLength != 5)
             return false;
-        for (register int i = 0; i < orderIDLength; i++)
+        for (int i = 0; i < orderIDLength; i++)
         {
             if (!IsAlpha(orderIDStr[i]))
                 return false;
@@ -650,8 +650,8 @@ bool TTaifexConnection::TriggerEventAndSend(TBaseMessage *Msg,
                 /* added & modified by Kenny to support Stop Price Strategy. 2026/01/02 */
                 UFC::AnsiString strategy = "";
                 TNewOrderMessage *neworder_message = dynamic_cast<TNewOrderMessage *>(Msg);
-                if (neworder_message)
-                    strategy = neworder_message->GetStopOrderSetting();
+                //if (neworder_message)
+                //    strategy = neworder_message->GetStopOrderSetting();
                 BOOL isSendSuccess = SendToOrderServerEx(Msg->GetMarket(), UserData, Order.c_str(), TradingSession, Source, Msg->GetGroup(), Msg->GetNID(), CNID, peerIP, signatureStr, msgCAPlainText, msgCASessionID, caSerialNumber, strategy);
                 /* end added & modified by Kenny */
                 if (isSendSuccess == TRUE)
